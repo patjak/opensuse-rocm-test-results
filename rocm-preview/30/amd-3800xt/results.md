@@ -1,0 +1,1 @@
+| Run #30 | rocm-preview (x86_64) | amd-3800xt | AMD Radeon RX 7800 XT (gfx1101) | 7.3.5-2-default | 7.14.60850-0000000 | PASS | PASS | PASS (17.45s) | PASS (274.47 t/s) | PASS (0.0151s) | PASS | **PASS** |
