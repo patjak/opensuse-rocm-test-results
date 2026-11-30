@@ -13,7 +13,7 @@ Automated validation suite for AMD ROCm across openSUSE distributions and GPUs.
 | 31 | AMD Radeon Pro W5700 | `gfx1010` | `7.2.53211` | <span style="cursor: default;" title="FAIL">❌</span> | 2026-11-30 00:24 UTC |
 | 31 | AMD Radeon RX 7900 XTX | `gfx1100` | `7.2.53211` | <span style="cursor: default;" title="FAIL">❌</span> | 2026-11-30 00:24 UTC |
 | 31 | AMD Radeon RX 7800 XT | `gfx1101` | `7.2.53211` | <span style="cursor: default;" title="PASS">✅</span> | 2026-11-30 00:23 UTC |
-| 12 | AMD Radeon 890M | `gfx1150` | `7.2.53211` | <span style="cursor: default;" title="FAIL">❌</span> | 2026-11-13 09:05 UTC |
+| 33 | AMD Radeon 890M | `gfx1150` | `7.2.53211` | <span style="cursor: default;" title="FAIL">❌</span> | 2026-11-30 08:24 UTC |
 | 31 | Radeon RX 9070 / 9070 XT (Navi 48) | `gfx1201` | `7.2.53211` | <span style="cursor: default;" title="PASS">✅</span> | 2026-11-30 00:23 UTC |
 
 #### OS: `rocm-preview`
@@ -23,7 +23,7 @@ Automated validation suite for AMD ROCm across openSUSE distributions and GPUs.
 | 31 | AMD Radeon Pro W5700 | `gfx1010` | `7.14.60850` | <span style="cursor: default;" title="FAIL">❌</span> | 2026-11-30 00:31 UTC |
 | 31 | AMD Radeon RX 7900 XTX | `gfx1100` | `7.14.60850` | <span style="cursor: default;" title="FAIL">❌</span> | 2026-11-30 00:31 UTC |
 | 31 | AMD Radeon RX 7800 XT | `gfx1101` | `7.14.60850` | <span style="cursor: default;" title="PASS">✅</span> | 2026-11-30 00:31 UTC |
-| 12 | AMD Radeon 890M | `gfx1150` | `7.14.60850` | <span style="cursor: default;" title="FAIL">❌</span> | 2026-11-13 09:17 UTC |
+| 33 | AMD Radeon 890M | `gfx1150` | `7.14.60850` | <span style="cursor: default;" title="FAIL">❌</span> | 2026-11-30 08:30 UTC |
 | 31 | Radeon RX 9070 / 9070 XT (Navi 48) | `gfx1201` | `7.14.60850` | <span style="cursor: default;" title="PASS">✅</span> | 2026-11-30 00:30 UTC |
 
 #### OS: `tumbleweed`
@@ -33,7 +33,7 @@ Automated validation suite for AMD ROCm across openSUSE distributions and GPUs.
 | 31 | AMD Radeon Pro W5700 | `gfx1010` | `7.2.53211` | <span style="cursor: default;" title="PASS">✅</span> | 2026-11-30 00:37 UTC |
 | 31 | AMD Radeon RX 7900 XTX | `gfx1100` | `7.2.53211` | <span style="cursor: default;" title="PASS">✅</span> | 2026-11-30 00:36 UTC |
 | 31 | AMD Radeon RX 7800 XT | `gfx1101` | `7.2.53211` | <span style="cursor: default;" title="PASS">✅</span> | 2026-11-30 00:36 UTC |
-| 12 | AMD Radeon 890M | `gfx1150` | `7.2.53211` | <span style="cursor: default;" title="PASS">✅</span> | 2026-11-13 09:31 UTC |
+| 33 | AMD Radeon 890M | `gfx1150` | `7.2.53211` | <span style="cursor: default;" title="PASS">✅</span> | 2026-11-30 08:36 UTC |
 | 31 | Radeon RX 9070 / 9070 XT (Navi 48) | `gfx1201` | `7.2.53211` | <span style="cursor: default;" title="PASS">✅</span> | 2026-11-30 00:36 UTC |
 
 ---
