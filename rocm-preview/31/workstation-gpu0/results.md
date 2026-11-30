@@ -1,0 +1,1 @@
+| Run #31 | rocm-preview (x86_64) | workstation (GPU 0) | Radeon RX 9070 / 9070 XT (Navi 48) (gfx1201) | 7.3.5-2-default | 7.14.60850-0000000 | PASS | PASS | PASS (16.30s) | PASS (336.46 t/s) | PASS (0.0141s) | PASS | **PASS** |
