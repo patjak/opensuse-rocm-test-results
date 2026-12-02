@@ -1,0 +1,1 @@
+| Run #35 | rocm-preview (x86_64) | amd-2200g | AMD Radeon Pro W5700 (gfx1010) | 7.3.6-2-default | 7.14.60850-0000000 | PASS | PASS | PASS (48.93s) | PASS (236.15 t/s) | FAIL (N/As) | PASS | **FAIL** |
