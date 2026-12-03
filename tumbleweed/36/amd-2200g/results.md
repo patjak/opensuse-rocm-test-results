@@ -1,0 +1,1 @@
+| Run #36 | tumbleweed (x86_64) | amd-2200g | AMD Radeon Pro W5700 (gfx1010) | 7.3.6-2-default | 7.2.53211-9999 | PASS | PASS | PASS (50.04s) | PASS (240.55 t/s) | SKIP (N/As) | PASS | SKIP (N/A t/s) | **PASS** |

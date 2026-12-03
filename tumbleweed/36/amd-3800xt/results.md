@@ -1,0 +1,1 @@
+| Run #36 | tumbleweed (x86_64) | amd-3800xt | AMD Radeon RX 7800 XT (gfx1101) | 7.3.6-2-default | 7.2.53211-9999 | PASS | PASS | PASS (17.93s) | PASS (272.29 t/s) | SKIP (N/As) | PASS | SKIP (N/A t/s) | **PASS** |
