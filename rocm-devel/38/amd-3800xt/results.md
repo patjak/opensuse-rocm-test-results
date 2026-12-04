@@ -1,0 +1,1 @@
+| Run #38 | rocm-devel (x86_64) | amd-3800xt | AMD Radeon RX 7800 XT (gfx1101) | 7.3.6-2-default | 7.14.60850-0000000 | PASS | PASS | PASS (17.59s) | PASS (275.47 t/s) | OFF (N/As) | PASS | OFF (N/A t/s) | **PASS** |
