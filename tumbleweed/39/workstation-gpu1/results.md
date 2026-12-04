@@ -1,0 +1,1 @@
+| Run #39 | tumbleweed (x86_64) | workstation (GPU 1) | AMD Radeon RX 7900 XTX (gfx1100) | 7.3.6-2-default | 7.2.53211-9999 | PASS | PASS | PASS (10.38s) | PASS (419.67 t/s) | OFF (N/As) | PASS | OFF (N/A t/s) | **PASS** |
