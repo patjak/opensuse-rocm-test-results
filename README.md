@@ -30,11 +30,11 @@ Automated validation suite for AMD ROCm across openSUSE distributions and GPUs.
 
 | # | GPU | GFX | ROCm | Status | Last Tested |
 | :---: | :--- | :---: | :---: | :---: | :--- |
-| 36 | AMD Radeon Pro W5700 | `gfx1010` | `7.2.53211` | <span style="cursor: default;" title="PASS">✅</span> | 2026-12-03 00:28 UTC |
-| 36 | AMD Radeon RX 7900 XTX | `gfx1100` | `7.2.53211` | <span style="cursor: default;" title="PASS">✅</span> | 2026-12-03 00:28 UTC |
-| 36 | AMD Radeon RX 7800 XT | `gfx1101` | `7.2.53211` | <span style="cursor: default;" title="PASS">✅</span> | 2026-12-03 00:28 UTC |
+| 37 | AMD Radeon Pro W5700 | `gfx1010` | `7.2.53211` | <span style="cursor: default;" title="PASS">✅</span> | 2026-12-04 00:19 UTC |
+| 37 | AMD Radeon RX 7900 XTX | `gfx1100` | `7.2.53211` | <span style="cursor: default;" title="PASS">✅</span> | 2026-12-04 00:19 UTC |
+| 37 | AMD Radeon RX 7800 XT | `gfx1101` | `7.2.53211` | <span style="cursor: default;" title="PASS">✅</span> | 2026-12-04 00:19 UTC |
 | 33 | AMD Radeon 890M | `gfx1150` | `7.2.53211` | <span style="cursor: default;" title="PASS">✅</span> | 2026-11-30 08:36 UTC |
-| 36 | Radeon RX 9070 / 9070 XT (Navi 48) | `gfx1201` | `7.2.53211` | <span style="cursor: default;" title="PASS">✅</span> | 2026-12-03 00:28 UTC |
+| 37 | Radeon RX 9070 / 9070 XT (Navi 48) | `gfx1201` | `7.2.53211` | <span style="cursor: default;" title="PASS">✅</span> | 2026-12-04 00:19 UTC |
 
 ---
 *Updated automatically by `mama` test runner.*
