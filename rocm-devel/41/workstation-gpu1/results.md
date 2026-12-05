@@ -1,0 +1,1 @@
+| Run #41 | rocm-devel (x86_64) | workstation (GPU 1) | AMD Radeon RX 7900 XTX (gfx1100) | 7.3.7-1-default | 7.14.60850-0000000 | PASS | PASS | PASS (10.58s) | PASS (418.06 t/s) | OFF (N/As) | PASS | OFF (N/A t/s) | **PASS** |
