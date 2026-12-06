@@ -155,8 +155,6 @@
             font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, Liberation Mono, monospace;
         }
         .asset-link:hover { text-decoration: underline; }
-        /* File names in the headers wrap at the <wbr> after "_", "-" and "." */
-        th .asset-link { white-space: normal; }
         .metric {
             display: block;
             margin-top: 0.2rem;
@@ -164,7 +162,14 @@
             font-size: 0.75rem;
             font-variant-numeric: tabular-nums;
         }
-        .other-assets { font-size: 0.85rem; margin-top: 0.75rem; }
+        .test-files { margin-top: 2rem; }
+        .test-files h2 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin: 0 0 0.75rem 0;
+        }
+        .test-files td { white-space: normal; }
+        .test-files .asset-link { font-size: 0.8rem; }
         .search-container {
             display: flex;
             gap: 0.5rem;
@@ -324,7 +329,7 @@
     <div class="container">
         <header>
             <a href="history/index.html" class="log-link" style="float: right;">📜 View Test History</a>
-            <h1>openSUSE ROCm Test Dashboard <span class="seq-badge">Batch 41</span></h1>
+            <h1>openSUSE ROCm Test Dashboard <span class="seq-badge">Batch 42</span></h1>
             <p>Automated status across hardware and distribution releases.</p>
             <div class="legend">
                 <span class="legend-item"><span class="status pass">PASS</span> Test passed successfully</span>
@@ -333,50 +338,81 @@
                 <span class="legend-item"><span class="status skip">SKIP</span> Test skipped (missing dependencies or setup)</span>
                 <span class="legend-item"><span class="status off">OFF</span> Test disabled by configuration</span>
             </div>
-            
         </header>
         <div class="search-container">
             <input type="text" id="tableFilter" placeholder="Filter by GFX, OS, or status (e.g. PASS, FAIL, gfx1101)..." onkeyup="filterTable()">
             <button class="clear-btn" onclick="clearFilter()">Clear</button>
         </div>
         <div class="table-container">
-            <table>
+            <table id="resultsTable">
                 <thead>
                     <tr>
                         <th>OS</th>
                         <th>GFX</th>
                         <th>ROCm</th>
                         <th>Driver</th>
-                        <th>hipcc<br><a href="files/vector_add.cpp" target="_blank" class="asset-link" title="Test input file">vector_<wbr>add.<wbr>cpp</a></th>
-                        <th>Blender HIP<br><a href="files/scene.blend" target="_blank" class="asset-link" title="Test input file">scene.<wbr>blend</a></th>
+                        <th>hipcc</th>
+                        <th>Blender HIP</th>
                         <th>LLaMA HIP</th>
                         <th>PyTorch HIP</th>
-                        <th>RVS<br><a href="files/rvs_short_stress.conf" target="_blank" class="asset-link" title="Test input file">rvs_<wbr>short_<wbr>stress.<wbr>conf</a></th>
+                        <th>RVS</th>
                         <th>vLLM HIP</th>
                         <th>Overall</th>
-                        <th>Last Tested (UTC)</th>
+                        <th>Date (UTC)</th>
                         <th>Log</th>
                     </tr>
                 </thead>
                 <tbody>
                     
         <tr>
-            <td><span class="badge os">rocm-devel</span></td>
+            <td><span class="badge os">leap-16.1-rocm-devel</span></td>
             <td><code title="PCI: 0000:12:00.0">gfx1010</code></td>
             <td><code>7.14.60850</code></td>
-            <td><span class="status pass clickable" title="Driver &amp; GPU detection succeeded (AMD Radeon Pro W5700 (gfx1010))" data-test="driver" data-test-name="Driver & Hardware Detection" data-gpu="gfx1010" data-os="rocm-devel" data-reason="Driver &amp; GPU detection succeeded (AMD Radeon Pro W5700 (gfx1010))" data-log="rocm-devel/41/amd-2200g/test_run.log" onclick="openLogModal(this)">PASS</span></td>
-            <td><span class="status pass clickable" title="hipcc compilation and GPU execution succeeded" data-test="hipcc" data-test-name="hipcc Compiler" data-gpu="gfx1010" data-os="rocm-devel" data-reason="hipcc compilation and GPU execution succeeded" data-log="rocm-devel/41/amd-2200g/test_run.log" onclick="openLogModal(this)">PASS</span></td>
-            <td><span class="status pass clickable" title="Blender rendered frame on GPU in 48.97s" data-test="blender" data-test-name="Blender HIP Rendering" data-gpu="gfx1010" data-os="rocm-devel" data-reason="Blender rendered frame on GPU in 48.97s" data-log="rocm-devel/41/amd-2200g/test_run.log" onclick="openLogModal(this)">PASS</span><span class="metric">48.97s</span></td>
-            <td><span class="status pass clickable" title="llama-bench executed successfully via HIP/ROCm (235.76 t/s)" data-test="llama" data-test-name="LLaMA HIP Benchmark" data-gpu="gfx1010" data-os="rocm-devel" data-reason="llama-bench executed successfully via HIP/ROCm (235.76 t/s)" data-log="rocm-devel/41/amd-2200g/test_run.log" onclick="openLogModal(this)">PASS</span><span class="metric">235.76 t/s</span></td>
-            <td><span class="status off clickable" title="PyTorch test is disabled by configuration" data-test="pytorch" data-test-name="PyTorch HIP Execution" data-gpu="gfx1010" data-os="rocm-devel" data-reason="PyTorch test is disabled by configuration" data-log="rocm-devel/41/amd-2200g/test_run.log" onclick="openLogModal(this)">OFF</span></td>
-            <td><span class="status pass clickable" title="RVS qualification &amp; short stress tests passed (GPUP, PEQT, GST, PEBB in ~10s)" data-test="rvs" data-test-name="ROCm Validation Suite (rvs)" data-gpu="gfx1010" data-os="rocm-devel" data-reason="RVS qualification &amp; short stress tests passed (GPUP, PEQT, GST, PEBB in ~10s)" data-log="rocm-devel/41/amd-2200g/test_run.log" onclick="openLogModal(this)">PASS</span></td>
-            <td><span class="status off clickable" title="vLLM test is disabled by configuration" data-test="vllm" data-test-name="vLLM HIP Inference" data-gpu="gfx1010" data-os="rocm-devel" data-reason="vLLM test is disabled by configuration" data-log="rocm-devel/41/amd-2200g/test_run.log" onclick="openLogModal(this)">OFF</span></td>
-            <td><span class="status pass bold">PASS</span></td>
-            <td class="time" title="Run #41, 2026-12-05 07:15 UTC">12-05 07:15</td>
-            <td><a href="rocm-devel/41/amd-2200g/test_run.log" target="_blank" class="log-link" title="View the test log">Log</a> · <a href="rocm-devel/41/amd-2200g/packages.txt" target="_blank" class="log-link" title="Installed packages">Pkgs</a></td>
+            <td><span class="status pass clickable" title="Driver &amp; GPU detection succeeded (AMD Radeon Pro W5700 (gfx1010))" data-test="driver" data-test-name="Driver & Hardware Detection" data-gpu="gfx1010" data-os="leap-16.1-rocm-devel" data-reason="Driver &amp; GPU detection succeeded (AMD Radeon Pro W5700 (gfx1010))" data-log="leap-16.1-rocm-devel/42/amd-2200g/test_run.log" onclick="openLogModal(this)">PASS</span></td>
+            <td><span class="status pass clickable" title="hipcc compilation and GPU execution succeeded" data-test="hipcc" data-test-name="hipcc Compiler" data-gpu="gfx1010" data-os="leap-16.1-rocm-devel" data-reason="hipcc compilation and GPU execution succeeded" data-log="leap-16.1-rocm-devel/42/amd-2200g/test_run.log" onclick="openLogModal(this)">PASS</span></td>
+            <td><span class="status fail clickable" title="Blender render timed out after 120s (potential GPU hang)" data-test="blender" data-test-name="Blender HIP Rendering" data-gpu="gfx1010" data-os="leap-16.1-rocm-devel" data-reason="Blender render timed out after 120s (potential GPU hang)" data-log="leap-16.1-rocm-devel/42/amd-2200g/test_run.log" onclick="openLogModal(this)">FAIL</span></td>
+            <td><span class="status skip clickable" title="llama-bench is not installed on this OS" data-test="llama" data-test-name="LLaMA HIP Benchmark" data-gpu="gfx1010" data-os="leap-16.1-rocm-devel" data-reason="llama-bench is not installed on this OS" data-log="leap-16.1-rocm-devel/42/amd-2200g/test_run.log" onclick="openLogModal(this)">SKIP</span></td>
+            <td><span class="status off clickable" title="PyTorch test is disabled by configuration" data-test="pytorch" data-test-name="PyTorch HIP Execution" data-gpu="gfx1010" data-os="leap-16.1-rocm-devel" data-reason="PyTorch test is disabled by configuration" data-log="leap-16.1-rocm-devel/42/amd-2200g/test_run.log" onclick="openLogModal(this)">OFF</span></td>
+            <td><span class="status pass clickable" title="RVS qualification &amp; short stress tests passed (GPUP, PEQT, GST, PEBB in ~10s)" data-test="rvs" data-test-name="ROCm Validation Suite (rvs)" data-gpu="gfx1010" data-os="leap-16.1-rocm-devel" data-reason="RVS qualification &amp; short stress tests passed (GPUP, PEQT, GST, PEBB in ~10s)" data-log="leap-16.1-rocm-devel/42/amd-2200g/test_run.log" onclick="openLogModal(this)">PASS</span></td>
+            <td><span class="status off clickable" title="vLLM test is disabled by configuration" data-test="vllm" data-test-name="vLLM HIP Inference" data-gpu="gfx1010" data-os="leap-16.1-rocm-devel" data-reason="vLLM test is disabled by configuration" data-log="leap-16.1-rocm-devel/42/amd-2200g/test_run.log" onclick="openLogModal(this)">OFF</span></td>
+            <td><span class="status fail bold">FAIL</span></td>
+            <td class="time" title="Run #42, 2026-12-06 00:31 UTC">12-06 00:31</td>
+            <td><a href="leap-16.1-rocm-devel/42/amd-2200g/test_run.log" target="_blank" class="log-link" title="View the test log">Log</a> · <a href="leap-16.1-rocm-devel/42/amd-2200g/packages.txt" target="_blank" class="log-link" title="Installed packages">Pkgs</a></td>
         </tr>
         
         <tr>
+            <td><span class="badge os">leap-16.1-rocm-devel</span></td>
+            <td><code title="PCI: 0000:0a:00.0">gfx1101</code></td>
+            <td><code>7.14.60850</code></td>
+            <td><span class="status pass clickable" title="Driver &amp; GPU detection succeeded (AMD Radeon RX 7800 XT (gfx1101))" data-test="driver" data-test-name="Driver & Hardware Detection" data-gpu="gfx1101" data-os="leap-16.1-rocm-devel" data-reason="Driver &amp; GPU detection succeeded (AMD Radeon RX 7800 XT (gfx1101))" data-log="leap-16.1-rocm-devel/42/amd-3800xt/test_run.log" onclick="openLogModal(this)">PASS</span></td>
+            <td><span class="status pass clickable" title="hipcc compilation and GPU execution succeeded" data-test="hipcc" data-test-name="hipcc Compiler" data-gpu="gfx1101" data-os="leap-16.1-rocm-devel" data-reason="hipcc compilation and GPU execution succeeded" data-log="leap-16.1-rocm-devel/42/amd-3800xt/test_run.log" onclick="openLogModal(this)">PASS</span></td>
+            <td><span class="status pass clickable" title="Blender rendered frame on GPU in 118.77s" data-test="blender" data-test-name="Blender HIP Rendering" data-gpu="gfx1101" data-os="leap-16.1-rocm-devel" data-reason="Blender rendered frame on GPU in 118.77s" data-log="leap-16.1-rocm-devel/42/amd-3800xt/test_run.log" onclick="openLogModal(this)">PASS</span><span class="metric">118.77s</span></td>
+            <td><span class="status skip clickable" title="llama-bench is not installed on this OS" data-test="llama" data-test-name="LLaMA HIP Benchmark" data-gpu="gfx1101" data-os="leap-16.1-rocm-devel" data-reason="llama-bench is not installed on this OS" data-log="leap-16.1-rocm-devel/42/amd-3800xt/test_run.log" onclick="openLogModal(this)">SKIP</span></td>
+            <td><span class="status off clickable" title="PyTorch test is disabled by configuration" data-test="pytorch" data-test-name="PyTorch HIP Execution" data-gpu="gfx1101" data-os="leap-16.1-rocm-devel" data-reason="PyTorch test is disabled by configuration" data-log="leap-16.1-rocm-devel/42/amd-3800xt/test_run.log" onclick="openLogModal(this)">OFF</span></td>
+            <td><span class="status pass clickable" title="RVS qualification &amp; short stress tests passed (GPUP, PEQT, GST, PEBB in ~10s)" data-test="rvs" data-test-name="ROCm Validation Suite (rvs)" data-gpu="gfx1101" data-os="leap-16.1-rocm-devel" data-reason="RVS qualification &amp; short stress tests passed (GPUP, PEQT, GST, PEBB in ~10s)" data-log="leap-16.1-rocm-devel/42/amd-3800xt/test_run.log" onclick="openLogModal(this)">PASS</span></td>
+            <td><span class="status off clickable" title="vLLM test is disabled by configuration" data-test="vllm" data-test-name="vLLM HIP Inference" data-gpu="gfx1101" data-os="leap-16.1-rocm-devel" data-reason="vLLM test is disabled by configuration" data-log="leap-16.1-rocm-devel/42/amd-3800xt/test_run.log" onclick="openLogModal(this)">OFF</span></td>
+            <td><span class="status pass bold">PASS</span></td>
+            <td class="time" title="Run #42, 2026-12-06 00:31 UTC">12-06 00:31</td>
+            <td><a href="leap-16.1-rocm-devel/42/amd-3800xt/test_run.log" target="_blank" class="log-link" title="View the test log">Log</a> · <a href="leap-16.1-rocm-devel/42/amd-3800xt/packages.txt" target="_blank" class="log-link" title="Installed packages">Pkgs</a></td>
+        </tr>
+        
+        <tr class="os-alt">
+            <td><span class="badge os">rocm-devel</span></td>
+            <td><code title="PCI: 0000:12:00.0">gfx1010</code></td>
+            <td><code>7.14.60850</code></td>
+            <td><span class="status pass clickable" title="Driver &amp; GPU detection succeeded (AMD Radeon Pro W5700 (gfx1010))" data-test="driver" data-test-name="Driver & Hardware Detection" data-gpu="gfx1010" data-os="rocm-devel" data-reason="Driver &amp; GPU detection succeeded (AMD Radeon Pro W5700 (gfx1010))" data-log="rocm-devel/42/amd-2200g/test_run.log" onclick="openLogModal(this)">PASS</span></td>
+            <td><span class="status pass clickable" title="hipcc compilation and GPU execution succeeded" data-test="hipcc" data-test-name="hipcc Compiler" data-gpu="gfx1010" data-os="rocm-devel" data-reason="hipcc compilation and GPU execution succeeded" data-log="rocm-devel/42/amd-2200g/test_run.log" onclick="openLogModal(this)">PASS</span></td>
+            <td><span class="status pass clickable" title="Blender rendered frame on GPU in 51.05s" data-test="blender" data-test-name="Blender HIP Rendering" data-gpu="gfx1010" data-os="rocm-devel" data-reason="Blender rendered frame on GPU in 51.05s" data-log="rocm-devel/42/amd-2200g/test_run.log" onclick="openLogModal(this)">PASS</span><span class="metric">51.05s</span></td>
+            <td><span class="status pass clickable" title="llama-bench executed successfully via HIP/ROCm (239.26 t/s)" data-test="llama" data-test-name="LLaMA HIP Benchmark" data-gpu="gfx1010" data-os="rocm-devel" data-reason="llama-bench executed successfully via HIP/ROCm (239.26 t/s)" data-log="rocm-devel/42/amd-2200g/test_run.log" onclick="openLogModal(this)">PASS</span><span class="metric">239.26 t/s</span></td>
+            <td><span class="status off clickable" title="PyTorch test is disabled by configuration" data-test="pytorch" data-test-name="PyTorch HIP Execution" data-gpu="gfx1010" data-os="rocm-devel" data-reason="PyTorch test is disabled by configuration" data-log="rocm-devel/42/amd-2200g/test_run.log" onclick="openLogModal(this)">OFF</span></td>
+            <td><span class="status pass clickable" title="RVS qualification &amp; short stress tests passed (GPUP, PEQT, GST, PEBB in ~10s)" data-test="rvs" data-test-name="ROCm Validation Suite (rvs)" data-gpu="gfx1010" data-os="rocm-devel" data-reason="RVS qualification &amp; short stress tests passed (GPUP, PEQT, GST, PEBB in ~10s)" data-log="rocm-devel/42/amd-2200g/test_run.log" onclick="openLogModal(this)">PASS</span></td>
+            <td><span class="status off clickable" title="vLLM test is disabled by configuration" data-test="vllm" data-test-name="vLLM HIP Inference" data-gpu="gfx1010" data-os="rocm-devel" data-reason="vLLM test is disabled by configuration" data-log="rocm-devel/42/amd-2200g/test_run.log" onclick="openLogModal(this)">OFF</span></td>
+            <td><span class="status pass bold">PASS</span></td>
+            <td class="time" title="Run #42, 2026-12-06 00:11 UTC">12-06 00:11</td>
+            <td><a href="rocm-devel/42/amd-2200g/test_run.log" target="_blank" class="log-link" title="View the test log">Log</a> · <a href="rocm-devel/42/amd-2200g/packages.txt" target="_blank" class="log-link" title="Installed packages">Pkgs</a></td>
+        </tr>
+        
+        <tr class="os-alt">
             <td><span class="badge os">rocm-devel</span></td>
             <td><code title="PCI: 0000:2f:00.0">gfx1100</code></td>
             <td><code>7.14.60850</code></td>
@@ -392,23 +428,23 @@
             <td><a href="rocm-devel/41/workstation-gpu1/test_run.log" target="_blank" class="log-link" title="View the test log">Log</a> · <a href="rocm-devel/41/workstation-gpu1/packages.txt" target="_blank" class="log-link" title="Installed packages">Pkgs</a></td>
         </tr>
         
-        <tr>
+        <tr class="os-alt">
             <td><span class="badge os">rocm-devel</span></td>
             <td><code title="PCI: 0000:0a:00.0">gfx1101</code></td>
             <td><code>7.14.60850</code></td>
-            <td><span class="status pass clickable" title="Driver &amp; GPU detection succeeded (AMD Radeon RX 7800 XT (gfx1101))" data-test="driver" data-test-name="Driver & Hardware Detection" data-gpu="gfx1101" data-os="rocm-devel" data-reason="Driver &amp; GPU detection succeeded (AMD Radeon RX 7800 XT (gfx1101))" data-log="rocm-devel/41/amd-3800xt/test_run.log" onclick="openLogModal(this)">PASS</span></td>
-            <td><span class="status pass clickable" title="hipcc compilation and GPU execution succeeded" data-test="hipcc" data-test-name="hipcc Compiler" data-gpu="gfx1101" data-os="rocm-devel" data-reason="hipcc compilation and GPU execution succeeded" data-log="rocm-devel/41/amd-3800xt/test_run.log" onclick="openLogModal(this)">PASS</span></td>
-            <td><span class="status pass clickable" title="Blender rendered frame on GPU in 17.65s" data-test="blender" data-test-name="Blender HIP Rendering" data-gpu="gfx1101" data-os="rocm-devel" data-reason="Blender rendered frame on GPU in 17.65s" data-log="rocm-devel/41/amd-3800xt/test_run.log" onclick="openLogModal(this)">PASS</span><span class="metric">17.65s</span></td>
-            <td><span class="status pass clickable" title="llama-bench executed successfully via HIP/ROCm (272.03 t/s)" data-test="llama" data-test-name="LLaMA HIP Benchmark" data-gpu="gfx1101" data-os="rocm-devel" data-reason="llama-bench executed successfully via HIP/ROCm (272.03 t/s)" data-log="rocm-devel/41/amd-3800xt/test_run.log" onclick="openLogModal(this)">PASS</span><span class="metric">272.03 t/s</span></td>
-            <td><span class="status off clickable" title="PyTorch test is disabled by configuration" data-test="pytorch" data-test-name="PyTorch HIP Execution" data-gpu="gfx1101" data-os="rocm-devel" data-reason="PyTorch test is disabled by configuration" data-log="rocm-devel/41/amd-3800xt/test_run.log" onclick="openLogModal(this)">OFF</span></td>
-            <td><span class="status pass clickable" title="RVS qualification &amp; short stress tests passed (GPUP, PEQT, GST, PEBB in ~10s)" data-test="rvs" data-test-name="ROCm Validation Suite (rvs)" data-gpu="gfx1101" data-os="rocm-devel" data-reason="RVS qualification &amp; short stress tests passed (GPUP, PEQT, GST, PEBB in ~10s)" data-log="rocm-devel/41/amd-3800xt/test_run.log" onclick="openLogModal(this)">PASS</span></td>
-            <td><span class="status off clickable" title="vLLM test is disabled by configuration" data-test="vllm" data-test-name="vLLM HIP Inference" data-gpu="gfx1101" data-os="rocm-devel" data-reason="vLLM test is disabled by configuration" data-log="rocm-devel/41/amd-3800xt/test_run.log" onclick="openLogModal(this)">OFF</span></td>
+            <td><span class="status pass clickable" title="Driver &amp; GPU detection succeeded (AMD Radeon RX 7800 XT (gfx1101))" data-test="driver" data-test-name="Driver & Hardware Detection" data-gpu="gfx1101" data-os="rocm-devel" data-reason="Driver &amp; GPU detection succeeded (AMD Radeon RX 7800 XT (gfx1101))" data-log="rocm-devel/42/amd-3800xt/test_run.log" onclick="openLogModal(this)">PASS</span></td>
+            <td><span class="status pass clickable" title="hipcc compilation and GPU execution succeeded" data-test="hipcc" data-test-name="hipcc Compiler" data-gpu="gfx1101" data-os="rocm-devel" data-reason="hipcc compilation and GPU execution succeeded" data-log="rocm-devel/42/amd-3800xt/test_run.log" onclick="openLogModal(this)">PASS</span></td>
+            <td><span class="status pass clickable" title="Blender rendered frame on GPU in 17.52s" data-test="blender" data-test-name="Blender HIP Rendering" data-gpu="gfx1101" data-os="rocm-devel" data-reason="Blender rendered frame on GPU in 17.52s" data-log="rocm-devel/42/amd-3800xt/test_run.log" onclick="openLogModal(this)">PASS</span><span class="metric">17.52s</span></td>
+            <td><span class="status pass clickable" title="llama-bench executed successfully via HIP/ROCm (273.88 t/s)" data-test="llama" data-test-name="LLaMA HIP Benchmark" data-gpu="gfx1101" data-os="rocm-devel" data-reason="llama-bench executed successfully via HIP/ROCm (273.88 t/s)" data-log="rocm-devel/42/amd-3800xt/test_run.log" onclick="openLogModal(this)">PASS</span><span class="metric">273.88 t/s</span></td>
+            <td><span class="status off clickable" title="PyTorch test is disabled by configuration" data-test="pytorch" data-test-name="PyTorch HIP Execution" data-gpu="gfx1101" data-os="rocm-devel" data-reason="PyTorch test is disabled by configuration" data-log="rocm-devel/42/amd-3800xt/test_run.log" onclick="openLogModal(this)">OFF</span></td>
+            <td><span class="status pass clickable" title="RVS qualification &amp; short stress tests passed (GPUP, PEQT, GST, PEBB in ~10s)" data-test="rvs" data-test-name="ROCm Validation Suite (rvs)" data-gpu="gfx1101" data-os="rocm-devel" data-reason="RVS qualification &amp; short stress tests passed (GPUP, PEQT, GST, PEBB in ~10s)" data-log="rocm-devel/42/amd-3800xt/test_run.log" onclick="openLogModal(this)">PASS</span></td>
+            <td><span class="status off clickable" title="vLLM test is disabled by configuration" data-test="vllm" data-test-name="vLLM HIP Inference" data-gpu="gfx1101" data-os="rocm-devel" data-reason="vLLM test is disabled by configuration" data-log="rocm-devel/42/amd-3800xt/test_run.log" onclick="openLogModal(this)">OFF</span></td>
             <td><span class="status pass bold">PASS</span></td>
-            <td class="time" title="Run #41, 2026-12-05 07:15 UTC">12-05 07:15</td>
-            <td><a href="rocm-devel/41/amd-3800xt/test_run.log" target="_blank" class="log-link" title="View the test log">Log</a> · <a href="rocm-devel/41/amd-3800xt/packages.txt" target="_blank" class="log-link" title="Installed packages">Pkgs</a></td>
+            <td class="time" title="Run #42, 2026-12-06 00:11 UTC">12-06 00:11</td>
+            <td><a href="rocm-devel/42/amd-3800xt/test_run.log" target="_blank" class="log-link" title="View the test log">Log</a> · <a href="rocm-devel/42/amd-3800xt/packages.txt" target="_blank" class="log-link" title="Installed packages">Pkgs</a></td>
         </tr>
         
-        <tr>
+        <tr class="os-alt">
             <td><span class="badge os">rocm-devel</span></td>
             <td><code title="PCI: 0000:c4:00.0">gfx1150</code></td>
             <td><code>7.2.53211</code></td>
@@ -424,7 +460,7 @@
             <td><a href="rocm-devel/33/thinkpad/test_run.log" target="_blank" class="log-link" title="View the test log">Log</a> · <a href="rocm-devel/33/thinkpad/packages.txt" target="_blank" class="log-link" title="Installed packages">Pkgs</a></td>
         </tr>
         
-        <tr>
+        <tr class="os-alt">
             <td><span class="badge os">rocm-devel</span></td>
             <td><code title="PCI: 0000:25:00.0">gfx1201</code></td>
             <td><code>7.14.60850</code></td>
@@ -440,23 +476,23 @@
             <td><a href="rocm-devel/41/workstation-gpu0/test_run.log" target="_blank" class="log-link" title="View the test log">Log</a> · <a href="rocm-devel/41/workstation-gpu0/packages.txt" target="_blank" class="log-link" title="Installed packages">Pkgs</a></td>
         </tr>
         
-        <tr class="os-alt">
+        <tr>
             <td><span class="badge os">rocm-preview</span></td>
             <td><code title="PCI: 0000:12:00.0">gfx1010</code></td>
             <td><code>7.14.60850</code></td>
-            <td><span class="status pass clickable" title="Driver &amp; GPU detection succeeded (AMD Radeon Pro W5700 (gfx1010))" data-test="driver" data-test-name="Driver & Hardware Detection" data-gpu="gfx1010" data-os="rocm-preview" data-reason="Driver &amp; GPU detection succeeded (AMD Radeon Pro W5700 (gfx1010))" data-log="rocm-preview/41/amd-2200g/test_run.log" onclick="openLogModal(this)">PASS</span></td>
-            <td><span class="status pass clickable" title="hipcc compilation and GPU execution succeeded" data-test="hipcc" data-test-name="hipcc Compiler" data-gpu="gfx1010" data-os="rocm-preview" data-reason="hipcc compilation and GPU execution succeeded" data-log="rocm-preview/41/amd-2200g/test_run.log" onclick="openLogModal(this)">PASS</span></td>
-            <td><span class="status pass clickable" title="Blender rendered frame on GPU in 48.87s" data-test="blender" data-test-name="Blender HIP Rendering" data-gpu="gfx1010" data-os="rocm-preview" data-reason="Blender rendered frame on GPU in 48.87s" data-log="rocm-preview/41/amd-2200g/test_run.log" onclick="openLogModal(this)">PASS</span><span class="metric">48.87s</span></td>
-            <td><span class="status pass clickable" title="llama-bench executed successfully via HIP/ROCm (241.66 t/s)" data-test="llama" data-test-name="LLaMA HIP Benchmark" data-gpu="gfx1010" data-os="rocm-preview" data-reason="llama-bench executed successfully via HIP/ROCm (241.66 t/s)" data-log="rocm-preview/41/amd-2200g/test_run.log" onclick="openLogModal(this)">PASS</span><span class="metric">241.66 t/s</span></td>
-            <td><span class="status off clickable" title="PyTorch test is disabled by configuration" data-test="pytorch" data-test-name="PyTorch HIP Execution" data-gpu="gfx1010" data-os="rocm-preview" data-reason="PyTorch test is disabled by configuration" data-log="rocm-preview/41/amd-2200g/test_run.log" onclick="openLogModal(this)">OFF</span></td>
-            <td><span class="status pass clickable" title="RVS qualification &amp; short stress tests passed (GPUP, PEQT, GST, PEBB in ~10s)" data-test="rvs" data-test-name="ROCm Validation Suite (rvs)" data-gpu="gfx1010" data-os="rocm-preview" data-reason="RVS qualification &amp; short stress tests passed (GPUP, PEQT, GST, PEBB in ~10s)" data-log="rocm-preview/41/amd-2200g/test_run.log" onclick="openLogModal(this)">PASS</span></td>
-            <td><span class="status off clickable" title="vLLM test is disabled by configuration" data-test="vllm" data-test-name="vLLM HIP Inference" data-gpu="gfx1010" data-os="rocm-preview" data-reason="vLLM test is disabled by configuration" data-log="rocm-preview/41/amd-2200g/test_run.log" onclick="openLogModal(this)">OFF</span></td>
+            <td><span class="status pass clickable" title="Driver &amp; GPU detection succeeded (AMD Radeon Pro W5700 (gfx1010))" data-test="driver" data-test-name="Driver & Hardware Detection" data-gpu="gfx1010" data-os="rocm-preview" data-reason="Driver &amp; GPU detection succeeded (AMD Radeon Pro W5700 (gfx1010))" data-log="rocm-preview/42/amd-2200g/test_run.log" onclick="openLogModal(this)">PASS</span></td>
+            <td><span class="status pass clickable" title="hipcc compilation and GPU execution succeeded" data-test="hipcc" data-test-name="hipcc Compiler" data-gpu="gfx1010" data-os="rocm-preview" data-reason="hipcc compilation and GPU execution succeeded" data-log="rocm-preview/42/amd-2200g/test_run.log" onclick="openLogModal(this)">PASS</span></td>
+            <td><span class="status pass clickable" title="Blender rendered frame on GPU in 50.25s" data-test="blender" data-test-name="Blender HIP Rendering" data-gpu="gfx1010" data-os="rocm-preview" data-reason="Blender rendered frame on GPU in 50.25s" data-log="rocm-preview/42/amd-2200g/test_run.log" onclick="openLogModal(this)">PASS</span><span class="metric">50.25s</span></td>
+            <td><span class="status pass clickable" title="llama-bench executed successfully via HIP/ROCm (236.08 t/s)" data-test="llama" data-test-name="LLaMA HIP Benchmark" data-gpu="gfx1010" data-os="rocm-preview" data-reason="llama-bench executed successfully via HIP/ROCm (236.08 t/s)" data-log="rocm-preview/42/amd-2200g/test_run.log" onclick="openLogModal(this)">PASS</span><span class="metric">236.08 t/s</span></td>
+            <td><span class="status off clickable" title="PyTorch test is disabled by configuration" data-test="pytorch" data-test-name="PyTorch HIP Execution" data-gpu="gfx1010" data-os="rocm-preview" data-reason="PyTorch test is disabled by configuration" data-log="rocm-preview/42/amd-2200g/test_run.log" onclick="openLogModal(this)">OFF</span></td>
+            <td><span class="status pass clickable" title="RVS qualification &amp; short stress tests passed (GPUP, PEQT, GST, PEBB in ~10s)" data-test="rvs" data-test-name="ROCm Validation Suite (rvs)" data-gpu="gfx1010" data-os="rocm-preview" data-reason="RVS qualification &amp; short stress tests passed (GPUP, PEQT, GST, PEBB in ~10s)" data-log="rocm-preview/42/amd-2200g/test_run.log" onclick="openLogModal(this)">PASS</span></td>
+            <td><span class="status off clickable" title="vLLM test is disabled by configuration" data-test="vllm" data-test-name="vLLM HIP Inference" data-gpu="gfx1010" data-os="rocm-preview" data-reason="vLLM test is disabled by configuration" data-log="rocm-preview/42/amd-2200g/test_run.log" onclick="openLogModal(this)">OFF</span></td>
             <td><span class="status pass bold">PASS</span></td>
-            <td class="time" title="Run #41, 2026-12-05 07:21 UTC">12-05 07:21</td>
-            <td><a href="rocm-preview/41/amd-2200g/test_run.log" target="_blank" class="log-link" title="View the test log">Log</a> · <a href="rocm-preview/41/amd-2200g/packages.txt" target="_blank" class="log-link" title="Installed packages">Pkgs</a></td>
+            <td class="time" title="Run #42, 2026-12-06 00:18 UTC">12-06 00:18</td>
+            <td><a href="rocm-preview/42/amd-2200g/test_run.log" target="_blank" class="log-link" title="View the test log">Log</a> · <a href="rocm-preview/42/amd-2200g/packages.txt" target="_blank" class="log-link" title="Installed packages">Pkgs</a></td>
         </tr>
         
-        <tr class="os-alt">
+        <tr>
             <td><span class="badge os">rocm-preview</span></td>
             <td><code title="PCI: 0000:2f:00.0">gfx1100</code></td>
             <td><code>7.14.60850</code></td>
@@ -472,23 +508,23 @@
             <td><a href="rocm-preview/41/workstation-gpu1/test_run.log" target="_blank" class="log-link" title="View the test log">Log</a> · <a href="rocm-preview/41/workstation-gpu1/packages.txt" target="_blank" class="log-link" title="Installed packages">Pkgs</a></td>
         </tr>
         
-        <tr class="os-alt">
+        <tr>
             <td><span class="badge os">rocm-preview</span></td>
             <td><code title="PCI: 0000:0a:00.0">gfx1101</code></td>
             <td><code>7.14.60850</code></td>
-            <td><span class="status pass clickable" title="Driver &amp; GPU detection succeeded (AMD Radeon RX 7800 XT (gfx1101))" data-test="driver" data-test-name="Driver & Hardware Detection" data-gpu="gfx1101" data-os="rocm-preview" data-reason="Driver &amp; GPU detection succeeded (AMD Radeon RX 7800 XT (gfx1101))" data-log="rocm-preview/41/amd-3800xt/test_run.log" onclick="openLogModal(this)">PASS</span></td>
-            <td><span class="status pass clickable" title="hipcc compilation and GPU execution succeeded" data-test="hipcc" data-test-name="hipcc Compiler" data-gpu="gfx1101" data-os="rocm-preview" data-reason="hipcc compilation and GPU execution succeeded" data-log="rocm-preview/41/amd-3800xt/test_run.log" onclick="openLogModal(this)">PASS</span></td>
-            <td><span class="status pass clickable" title="Blender rendered frame on GPU in 17.67s" data-test="blender" data-test-name="Blender HIP Rendering" data-gpu="gfx1101" data-os="rocm-preview" data-reason="Blender rendered frame on GPU in 17.67s" data-log="rocm-preview/41/amd-3800xt/test_run.log" onclick="openLogModal(this)">PASS</span><span class="metric">17.67s</span></td>
-            <td><span class="status pass clickable" title="llama-bench executed successfully via HIP/ROCm (274.19 t/s)" data-test="llama" data-test-name="LLaMA HIP Benchmark" data-gpu="gfx1101" data-os="rocm-preview" data-reason="llama-bench executed successfully via HIP/ROCm (274.19 t/s)" data-log="rocm-preview/41/amd-3800xt/test_run.log" onclick="openLogModal(this)">PASS</span><span class="metric">274.19 t/s</span></td>
-            <td><span class="status off clickable" title="PyTorch test is disabled by configuration" data-test="pytorch" data-test-name="PyTorch HIP Execution" data-gpu="gfx1101" data-os="rocm-preview" data-reason="PyTorch test is disabled by configuration" data-log="rocm-preview/41/amd-3800xt/test_run.log" onclick="openLogModal(this)">OFF</span></td>
-            <td><span class="status pass clickable" title="RVS qualification &amp; short stress tests passed (GPUP, PEQT, GST, PEBB in ~10s)" data-test="rvs" data-test-name="ROCm Validation Suite (rvs)" data-gpu="gfx1101" data-os="rocm-preview" data-reason="RVS qualification &amp; short stress tests passed (GPUP, PEQT, GST, PEBB in ~10s)" data-log="rocm-preview/41/amd-3800xt/test_run.log" onclick="openLogModal(this)">PASS</span></td>
-            <td><span class="status off clickable" title="vLLM test is disabled by configuration" data-test="vllm" data-test-name="vLLM HIP Inference" data-gpu="gfx1101" data-os="rocm-preview" data-reason="vLLM test is disabled by configuration" data-log="rocm-preview/41/amd-3800xt/test_run.log" onclick="openLogModal(this)">OFF</span></td>
+            <td><span class="status pass clickable" title="Driver &amp; GPU detection succeeded (AMD Radeon RX 7800 XT (gfx1101))" data-test="driver" data-test-name="Driver & Hardware Detection" data-gpu="gfx1101" data-os="rocm-preview" data-reason="Driver &amp; GPU detection succeeded (AMD Radeon RX 7800 XT (gfx1101))" data-log="rocm-preview/42/amd-3800xt/test_run.log" onclick="openLogModal(this)">PASS</span></td>
+            <td><span class="status pass clickable" title="hipcc compilation and GPU execution succeeded" data-test="hipcc" data-test-name="hipcc Compiler" data-gpu="gfx1101" data-os="rocm-preview" data-reason="hipcc compilation and GPU execution succeeded" data-log="rocm-preview/42/amd-3800xt/test_run.log" onclick="openLogModal(this)">PASS</span></td>
+            <td><span class="status pass clickable" title="Blender rendered frame on GPU in 17.48s" data-test="blender" data-test-name="Blender HIP Rendering" data-gpu="gfx1101" data-os="rocm-preview" data-reason="Blender rendered frame on GPU in 17.48s" data-log="rocm-preview/42/amd-3800xt/test_run.log" onclick="openLogModal(this)">PASS</span><span class="metric">17.48s</span></td>
+            <td><span class="status pass clickable" title="llama-bench executed successfully via HIP/ROCm (274.38 t/s)" data-test="llama" data-test-name="LLaMA HIP Benchmark" data-gpu="gfx1101" data-os="rocm-preview" data-reason="llama-bench executed successfully via HIP/ROCm (274.38 t/s)" data-log="rocm-preview/42/amd-3800xt/test_run.log" onclick="openLogModal(this)">PASS</span><span class="metric">274.38 t/s</span></td>
+            <td><span class="status off clickable" title="PyTorch test is disabled by configuration" data-test="pytorch" data-test-name="PyTorch HIP Execution" data-gpu="gfx1101" data-os="rocm-preview" data-reason="PyTorch test is disabled by configuration" data-log="rocm-preview/42/amd-3800xt/test_run.log" onclick="openLogModal(this)">OFF</span></td>
+            <td><span class="status pass clickable" title="RVS qualification &amp; short stress tests passed (GPUP, PEQT, GST, PEBB in ~10s)" data-test="rvs" data-test-name="ROCm Validation Suite (rvs)" data-gpu="gfx1101" data-os="rocm-preview" data-reason="RVS qualification &amp; short stress tests passed (GPUP, PEQT, GST, PEBB in ~10s)" data-log="rocm-preview/42/amd-3800xt/test_run.log" onclick="openLogModal(this)">PASS</span></td>
+            <td><span class="status off clickable" title="vLLM test is disabled by configuration" data-test="vllm" data-test-name="vLLM HIP Inference" data-gpu="gfx1101" data-os="rocm-preview" data-reason="vLLM test is disabled by configuration" data-log="rocm-preview/42/amd-3800xt/test_run.log" onclick="openLogModal(this)">OFF</span></td>
             <td><span class="status pass bold">PASS</span></td>
-            <td class="time" title="Run #41, 2026-12-05 07:21 UTC">12-05 07:21</td>
-            <td><a href="rocm-preview/41/amd-3800xt/test_run.log" target="_blank" class="log-link" title="View the test log">Log</a> · <a href="rocm-preview/41/amd-3800xt/packages.txt" target="_blank" class="log-link" title="Installed packages">Pkgs</a></td>
+            <td class="time" title="Run #42, 2026-12-06 00:17 UTC">12-06 00:17</td>
+            <td><a href="rocm-preview/42/amd-3800xt/test_run.log" target="_blank" class="log-link" title="View the test log">Log</a> · <a href="rocm-preview/42/amd-3800xt/packages.txt" target="_blank" class="log-link" title="Installed packages">Pkgs</a></td>
         </tr>
         
-        <tr class="os-alt">
+        <tr>
             <td><span class="badge os">rocm-preview</span></td>
             <td><code title="PCI: 0000:c4:00.0">gfx1150</code></td>
             <td><code>7.14.60850</code></td>
@@ -504,7 +540,7 @@
             <td><a href="rocm-preview/33/thinkpad/test_run.log" target="_blank" class="log-link" title="View the test log">Log</a> · <a href="rocm-preview/33/thinkpad/packages.txt" target="_blank" class="log-link" title="Installed packages">Pkgs</a></td>
         </tr>
         
-        <tr class="os-alt">
+        <tr>
             <td><span class="badge os">rocm-preview</span></td>
             <td><code title="PCI: 0000:25:00.0">gfx1201</code></td>
             <td><code>7.14.60850</code></td>
@@ -520,23 +556,23 @@
             <td><a href="rocm-preview/41/workstation-gpu0/test_run.log" target="_blank" class="log-link" title="View the test log">Log</a> · <a href="rocm-preview/41/workstation-gpu0/packages.txt" target="_blank" class="log-link" title="Installed packages">Pkgs</a></td>
         </tr>
         
-        <tr>
+        <tr class="os-alt">
             <td><span class="badge os">tumbleweed</span></td>
             <td><code title="PCI: 0000:12:00.0">gfx1010</code></td>
             <td><code>7.2.53211</code></td>
-            <td><span class="status pass clickable" title="Driver &amp; GPU detection succeeded (AMD Radeon Pro W5700 (gfx1010))" data-test="driver" data-test-name="Driver & Hardware Detection" data-gpu="gfx1010" data-os="tumbleweed" data-reason="Driver &amp; GPU detection succeeded (AMD Radeon Pro W5700 (gfx1010))" data-log="tumbleweed/41/amd-2200g/test_run.log" onclick="openLogModal(this)">PASS</span></td>
-            <td><span class="status pass clickable" title="hipcc compilation and GPU execution succeeded" data-test="hipcc" data-test-name="hipcc Compiler" data-gpu="gfx1010" data-os="tumbleweed" data-reason="hipcc compilation and GPU execution succeeded" data-log="tumbleweed/41/amd-2200g/test_run.log" onclick="openLogModal(this)">PASS</span></td>
-            <td><span class="status pass clickable" title="Blender rendered frame on GPU in 49.28s" data-test="blender" data-test-name="Blender HIP Rendering" data-gpu="gfx1010" data-os="tumbleweed" data-reason="Blender rendered frame on GPU in 49.28s" data-log="tumbleweed/41/amd-2200g/test_run.log" onclick="openLogModal(this)">PASS</span><span class="metric">49.28s</span></td>
-            <td><span class="status pass clickable" title="llama-bench executed successfully via HIP/ROCm (234.10 t/s)" data-test="llama" data-test-name="LLaMA HIP Benchmark" data-gpu="gfx1010" data-os="tumbleweed" data-reason="llama-bench executed successfully via HIP/ROCm (234.10 t/s)" data-log="tumbleweed/41/amd-2200g/test_run.log" onclick="openLogModal(this)">PASS</span><span class="metric">234.10 t/s</span></td>
-            <td><span class="status off clickable" title="PyTorch test is disabled by configuration" data-test="pytorch" data-test-name="PyTorch HIP Execution" data-gpu="gfx1010" data-os="tumbleweed" data-reason="PyTorch test is disabled by configuration" data-log="tumbleweed/41/amd-2200g/test_run.log" onclick="openLogModal(this)">OFF</span></td>
-            <td><span class="status pass clickable" title="RVS qualification &amp; short stress tests passed (GPUP, PEQT, GST, PEBB in ~10s)" data-test="rvs" data-test-name="ROCm Validation Suite (rvs)" data-gpu="gfx1010" data-os="tumbleweed" data-reason="RVS qualification &amp; short stress tests passed (GPUP, PEQT, GST, PEBB in ~10s)" data-log="tumbleweed/41/amd-2200g/test_run.log" onclick="openLogModal(this)">PASS</span></td>
-            <td><span class="status off clickable" title="vLLM test is disabled by configuration" data-test="vllm" data-test-name="vLLM HIP Inference" data-gpu="gfx1010" data-os="tumbleweed" data-reason="vLLM test is disabled by configuration" data-log="tumbleweed/41/amd-2200g/test_run.log" onclick="openLogModal(this)">OFF</span></td>
+            <td><span class="status pass clickable" title="Driver &amp; GPU detection succeeded (AMD Radeon Pro W5700 (gfx1010))" data-test="driver" data-test-name="Driver & Hardware Detection" data-gpu="gfx1010" data-os="tumbleweed" data-reason="Driver &amp; GPU detection succeeded (AMD Radeon Pro W5700 (gfx1010))" data-log="tumbleweed/42/amd-2200g/test_run.log" onclick="openLogModal(this)">PASS</span></td>
+            <td><span class="status pass clickable" title="hipcc compilation and GPU execution succeeded" data-test="hipcc" data-test-name="hipcc Compiler" data-gpu="gfx1010" data-os="tumbleweed" data-reason="hipcc compilation and GPU execution succeeded" data-log="tumbleweed/42/amd-2200g/test_run.log" onclick="openLogModal(this)">PASS</span></td>
+            <td><span class="status pass clickable" title="Blender rendered frame on GPU in 49.94s" data-test="blender" data-test-name="Blender HIP Rendering" data-gpu="gfx1010" data-os="tumbleweed" data-reason="Blender rendered frame on GPU in 49.94s" data-log="tumbleweed/42/amd-2200g/test_run.log" onclick="openLogModal(this)">PASS</span><span class="metric">49.94s</span></td>
+            <td><span class="status pass clickable" title="llama-bench executed successfully via HIP/ROCm (238.19 t/s)" data-test="llama" data-test-name="LLaMA HIP Benchmark" data-gpu="gfx1010" data-os="tumbleweed" data-reason="llama-bench executed successfully via HIP/ROCm (238.19 t/s)" data-log="tumbleweed/42/amd-2200g/test_run.log" onclick="openLogModal(this)">PASS</span><span class="metric">238.19 t/s</span></td>
+            <td><span class="status off clickable" title="PyTorch test is disabled by configuration" data-test="pytorch" data-test-name="PyTorch HIP Execution" data-gpu="gfx1010" data-os="tumbleweed" data-reason="PyTorch test is disabled by configuration" data-log="tumbleweed/42/amd-2200g/test_run.log" onclick="openLogModal(this)">OFF</span></td>
+            <td><span class="status pass clickable" title="RVS qualification &amp; short stress tests passed (GPUP, PEQT, GST, PEBB in ~10s)" data-test="rvs" data-test-name="ROCm Validation Suite (rvs)" data-gpu="gfx1010" data-os="tumbleweed" data-reason="RVS qualification &amp; short stress tests passed (GPUP, PEQT, GST, PEBB in ~10s)" data-log="tumbleweed/42/amd-2200g/test_run.log" onclick="openLogModal(this)">PASS</span></td>
+            <td><span class="status off clickable" title="vLLM test is disabled by configuration" data-test="vllm" data-test-name="vLLM HIP Inference" data-gpu="gfx1010" data-os="tumbleweed" data-reason="vLLM test is disabled by configuration" data-log="tumbleweed/42/amd-2200g/test_run.log" onclick="openLogModal(this)">OFF</span></td>
             <td><span class="status pass bold">PASS</span></td>
-            <td class="time" title="Run #41, 2026-12-05 07:28 UTC">12-05 07:28</td>
-            <td><a href="tumbleweed/41/amd-2200g/test_run.log" target="_blank" class="log-link" title="View the test log">Log</a> · <a href="tumbleweed/41/amd-2200g/packages.txt" target="_blank" class="log-link" title="Installed packages">Pkgs</a></td>
+            <td class="time" title="Run #42, 2026-12-06 00:24 UTC">12-06 00:24</td>
+            <td><a href="tumbleweed/42/amd-2200g/test_run.log" target="_blank" class="log-link" title="View the test log">Log</a> · <a href="tumbleweed/42/amd-2200g/packages.txt" target="_blank" class="log-link" title="Installed packages">Pkgs</a></td>
         </tr>
         
-        <tr>
+        <tr class="os-alt">
             <td><span class="badge os">tumbleweed</span></td>
             <td><code title="PCI: 0000:2f:00.0">gfx1100</code></td>
             <td><code>7.2.53211</code></td>
@@ -552,23 +588,23 @@
             <td><a href="tumbleweed/41/workstation-gpu1/test_run.log" target="_blank" class="log-link" title="View the test log">Log</a> · <a href="tumbleweed/41/workstation-gpu1/packages.txt" target="_blank" class="log-link" title="Installed packages">Pkgs</a></td>
         </tr>
         
-        <tr>
+        <tr class="os-alt">
             <td><span class="badge os">tumbleweed</span></td>
             <td><code title="PCI: 0000:0a:00.0">gfx1101</code></td>
             <td><code>7.2.53211</code></td>
-            <td><span class="status pass clickable" title="Driver &amp; GPU detection succeeded (AMD Radeon RX 7800 XT (gfx1101))" data-test="driver" data-test-name="Driver & Hardware Detection" data-gpu="gfx1101" data-os="tumbleweed" data-reason="Driver &amp; GPU detection succeeded (AMD Radeon RX 7800 XT (gfx1101))" data-log="tumbleweed/41/amd-3800xt/test_run.log" onclick="openLogModal(this)">PASS</span></td>
-            <td><span class="status pass clickable" title="hipcc compilation and GPU execution succeeded" data-test="hipcc" data-test-name="hipcc Compiler" data-gpu="gfx1101" data-os="tumbleweed" data-reason="hipcc compilation and GPU execution succeeded" data-log="tumbleweed/41/amd-3800xt/test_run.log" onclick="openLogModal(this)">PASS</span></td>
-            <td><span class="status pass clickable" title="Blender rendered frame on GPU in 17.32s" data-test="blender" data-test-name="Blender HIP Rendering" data-gpu="gfx1101" data-os="tumbleweed" data-reason="Blender rendered frame on GPU in 17.32s" data-log="tumbleweed/41/amd-3800xt/test_run.log" onclick="openLogModal(this)">PASS</span><span class="metric">17.32s</span></td>
-            <td><span class="status pass clickable" title="llama-bench executed successfully via HIP/ROCm (272.55 t/s)" data-test="llama" data-test-name="LLaMA HIP Benchmark" data-gpu="gfx1101" data-os="tumbleweed" data-reason="llama-bench executed successfully via HIP/ROCm (272.55 t/s)" data-log="tumbleweed/41/amd-3800xt/test_run.log" onclick="openLogModal(this)">PASS</span><span class="metric">272.55 t/s</span></td>
-            <td><span class="status off clickable" title="PyTorch test is disabled by configuration" data-test="pytorch" data-test-name="PyTorch HIP Execution" data-gpu="gfx1101" data-os="tumbleweed" data-reason="PyTorch test is disabled by configuration" data-log="tumbleweed/41/amd-3800xt/test_run.log" onclick="openLogModal(this)">OFF</span></td>
-            <td><span class="status pass clickable" title="RVS qualification &amp; short stress tests passed (GPUP, PEQT, GST, PEBB in ~10s)" data-test="rvs" data-test-name="ROCm Validation Suite (rvs)" data-gpu="gfx1101" data-os="tumbleweed" data-reason="RVS qualification &amp; short stress tests passed (GPUP, PEQT, GST, PEBB in ~10s)" data-log="tumbleweed/41/amd-3800xt/test_run.log" onclick="openLogModal(this)">PASS</span></td>
-            <td><span class="status off clickable" title="vLLM test is disabled by configuration" data-test="vllm" data-test-name="vLLM HIP Inference" data-gpu="gfx1101" data-os="tumbleweed" data-reason="vLLM test is disabled by configuration" data-log="tumbleweed/41/amd-3800xt/test_run.log" onclick="openLogModal(this)">OFF</span></td>
+            <td><span class="status pass clickable" title="Driver &amp; GPU detection succeeded (AMD Radeon RX 7800 XT (gfx1101))" data-test="driver" data-test-name="Driver & Hardware Detection" data-gpu="gfx1101" data-os="tumbleweed" data-reason="Driver &amp; GPU detection succeeded (AMD Radeon RX 7800 XT (gfx1101))" data-log="tumbleweed/42/amd-3800xt/test_run.log" onclick="openLogModal(this)">PASS</span></td>
+            <td><span class="status pass clickable" title="hipcc compilation and GPU execution succeeded" data-test="hipcc" data-test-name="hipcc Compiler" data-gpu="gfx1101" data-os="tumbleweed" data-reason="hipcc compilation and GPU execution succeeded" data-log="tumbleweed/42/amd-3800xt/test_run.log" onclick="openLogModal(this)">PASS</span></td>
+            <td><span class="status pass clickable" title="Blender rendered frame on GPU in 20.72s" data-test="blender" data-test-name="Blender HIP Rendering" data-gpu="gfx1101" data-os="tumbleweed" data-reason="Blender rendered frame on GPU in 20.72s" data-log="tumbleweed/42/amd-3800xt/test_run.log" onclick="openLogModal(this)">PASS</span><span class="metric">20.72s</span></td>
+            <td><span class="status pass clickable" title="llama-bench executed successfully via HIP/ROCm (272.17 t/s)" data-test="llama" data-test-name="LLaMA HIP Benchmark" data-gpu="gfx1101" data-os="tumbleweed" data-reason="llama-bench executed successfully via HIP/ROCm (272.17 t/s)" data-log="tumbleweed/42/amd-3800xt/test_run.log" onclick="openLogModal(this)">PASS</span><span class="metric">272.17 t/s</span></td>
+            <td><span class="status off clickable" title="PyTorch test is disabled by configuration" data-test="pytorch" data-test-name="PyTorch HIP Execution" data-gpu="gfx1101" data-os="tumbleweed" data-reason="PyTorch test is disabled by configuration" data-log="tumbleweed/42/amd-3800xt/test_run.log" onclick="openLogModal(this)">OFF</span></td>
+            <td><span class="status pass clickable" title="RVS qualification &amp; short stress tests passed (GPUP, PEQT, GST, PEBB in ~10s)" data-test="rvs" data-test-name="ROCm Validation Suite (rvs)" data-gpu="gfx1101" data-os="tumbleweed" data-reason="RVS qualification &amp; short stress tests passed (GPUP, PEQT, GST, PEBB in ~10s)" data-log="tumbleweed/42/amd-3800xt/test_run.log" onclick="openLogModal(this)">PASS</span></td>
+            <td><span class="status off clickable" title="vLLM test is disabled by configuration" data-test="vllm" data-test-name="vLLM HIP Inference" data-gpu="gfx1101" data-os="tumbleweed" data-reason="vLLM test is disabled by configuration" data-log="tumbleweed/42/amd-3800xt/test_run.log" onclick="openLogModal(this)">OFF</span></td>
             <td><span class="status pass bold">PASS</span></td>
-            <td class="time" title="Run #41, 2026-12-05 07:27 UTC">12-05 07:27</td>
-            <td><a href="tumbleweed/41/amd-3800xt/test_run.log" target="_blank" class="log-link" title="View the test log">Log</a> · <a href="tumbleweed/41/amd-3800xt/packages.txt" target="_blank" class="log-link" title="Installed packages">Pkgs</a></td>
+            <td class="time" title="Run #42, 2026-12-06 00:24 UTC">12-06 00:24</td>
+            <td><a href="tumbleweed/42/amd-3800xt/test_run.log" target="_blank" class="log-link" title="View the test log">Log</a> · <a href="tumbleweed/42/amd-3800xt/packages.txt" target="_blank" class="log-link" title="Installed packages">Pkgs</a></td>
         </tr>
         
-        <tr>
+        <tr class="os-alt">
             <td><span class="badge os">tumbleweed</span></td>
             <td><code title="PCI: 0000:c4:00.0">gfx1150</code></td>
             <td><code>7.2.53211</code></td>
@@ -584,7 +620,7 @@
             <td><a href="tumbleweed/33/thinkpad/test_run.log" target="_blank" class="log-link" title="View the test log">Log</a> · <a href="tumbleweed/33/thinkpad/packages.txt" target="_blank" class="log-link" title="Installed packages">Pkgs</a></td>
         </tr>
         
-        <tr>
+        <tr class="os-alt">
             <td><span class="badge os">tumbleweed</span></td>
             <td><code title="PCI: 0000:25:00.0">gfx1201</code></td>
             <td><code>7.2.53211</code></td>
@@ -602,6 +638,33 @@
         
                 </tbody>
             </table>
+        </div>
+        <div class="test-files">
+            <h2>Test files</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Test</th>
+                            <th>Files</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>hipcc Compiler</td>
+                        <td><a href="files/vector_add.cpp" target="_blank" class="asset-link">vector_add.cpp</a></td>
+                    </tr>
+                    <tr>
+                        <td>Blender HIP Rendering</td>
+                        <td><a href="files/scene.blend" target="_blank" class="asset-link">scene.blend</a></td>
+                    </tr>
+                    <tr>
+                        <td>ROCm Validation Suite (rvs)</td>
+                        <td><a href="files/rvs_short_stress.conf" target="_blank" class="asset-link">rvs_short_stress.conf</a></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
     <!-- Interactive Test Log Modal -->
@@ -635,7 +698,7 @@
         const testAssets = {"rvs": [{"url": "files/rvs_short_stress.conf", "name": "rvs_short_stress.conf"}], "blender": [{"url": "files/scene.blend", "name": "scene.blend"}], "hipcc": [{"url": "files/vector_add.cpp", "name": "vector_add.cpp"}]};
         function filterTable() {
             const query = document.getElementById('tableFilter').value.toLowerCase();
-            const rows = document.querySelectorAll('tbody tr');
+            const rows = document.querySelectorAll('#resultsTable tbody tr');
             rows.forEach(row => {
                 const text = row.innerText.toLowerCase();
                 row.style.display = text.includes(query) ? '' : 'none';
