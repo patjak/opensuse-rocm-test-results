@@ -1,0 +1,176 @@
+======================================================================
+ openSUSE ROCm Test Suite on workstation (GPU 0)
+ OS: leap-16.1-rocm-devel (x86_64) | Run: #44 | Disabled tests: pytorch vllm
+ Target GPU: [0] Radeon RX 9070 / 9070 XT (Navi 48) (gfx1201) PCI: 0000:25:00.0
+======================================================================
+
+Machine:
+  Hostname:          workstation
+  Date:              2026-12-08 00:43:54 UTC
+  OS:                openSUSE Leap 16.1
+  Kernel:            6.12.0-160100.9-default
+  Kernel cmdline:    vmlinuz-6.12.0-160100.9-default root=nfs:192.168.2.1:/machines/workstation/x86_64/rocm-leap-16.1-rocm-devel,rw,vers=4,nconnect=16 rd.neednet=1 systemd.hostname=workstation ip=dhcp ifname=lan0:2c:f0:5d:a2:76:b2 initrd=initrd-6.12.0-160100.9-default
+  CPU:               AMD Ryzen 7 5800X 8-Core Processor (16 threads)
+  Memory:            31.3 GiB
+  System:            Micro-Star International Co., Ltd. MS-7C37
+  Board:             Micro-Star International Co., Ltd. X570-A PRO (MS-7C37)
+  BIOS:              H.R4 08/13/2026
+
+GPUs:
+  => [0] Radeon RX 9070 / 9070 XT (Navi 48) (gfx1201) 0000:25:00.0
+     [1] AMD Radeon RX 7900 XTX (gfx1100) 0000:2f:00.0
+
+Tested GPU (0000:25:00.0):
+  PCI ID:            1002:746f rev f0
+  Driver:            amdgpu
+  VBIOS:             113-G2950200-001
+  VRAM:              16304 MiB
+  PCIe link:         32.0 GT/s PCIe x16 (max 32.0 GT/s PCIe x16)
+$ python3 /root/bin/dump_rocm_packages.py --txt /mnt/storage/rocm/leap-16.1-rocm-devel/44/workstation-gpu0/packages.txt --json /tmp/rocm_test_44_gpu0/packages.json
+
+======================================================================
+ Installed ROCm & Graphics Packages
+======================================================================
+Package                                  Version
+---------------------------------------- -----------------------------------
+blender                                  5.0.0-bp161.1.1
+blender-5.0                              5.0.1-bp161.2.2
+blender-lts                              5.0.0-bp161.1.1
+hipcc                                    23-bp161.3.3
+kernel-firmware-amdgpu                   20260519-160100.2.1
+libamd_comgr3                            23-bp161.3.3
+libamd_comgr3-devel                      23-bp161.3.3
+libamd_smi26                             7.14.1-bp161.2.3
+libamdsminic26                           7.14.1-bp161.2.3
+libdrm_amdgpu1                           2.4.131-160100.2.1
+libhipblaslt1                            7.14.1-bp161.1.3
+libhiprand1                              7.14.1-bp161.2.1
+libhsa-runtime64-1                       7.14.1-bp161.1.3
+librocblas5                              7.14.1-bp161.1.2
+librocrand1                              7.14.1-bp161.1.2
+rocm-clang                               23-bp161.3.3
+rocm-clang-devel                         23-bp161.3.3
+rocm-clang-libs                          23-bp161.3.3
+rocm-clang-runtime-devel                 23-bp161.3.3
+rocm-device-libs                         23-bp161.3.3
+rocm-filesystem                          7.14.0-bp161.1.1
+rocm-hip                                 7.14.1-bp161.3.2
+rocm-hip-devel                           7.14.1-bp161.3.2
+rocm-lld                                 23-bp161.3.3
+rocm-llvm                                23-bp161.3.3
+rocm-llvm-devel                          23-bp161.3.3
+rocm-llvm-filesystem                     23-bp161.3.3
+rocm-llvm-libs                           23-bp161.3.3
+rocm-llvm-static                         23-bp161.3.3
+rocm-omp-devel                           23-bp161.3.3
+rocm-runtime-devel                       7.14.1-bp161.1.3
+rocm-smi                                 7.2.1-bp161.6.2
+rocm-smi-libs                            7.2.1-bp161.6.2
+rocm-validation-suite                    7.2.1-bp161.5.2
+rocminfo                                 7.14.1-bp161.1.3
+
+======================================================================
+ [1/7] Driver & Hardware Detection (driver)
+======================================================================
+Kernel Version: 6.12.0-160100.9-default
+$ hipconfig --version
+$ rocminfo
+[PASS] Driver & GPU detection succeeded (Radeon RX 9070 / 9070 XT (Navi 48) (gfx1201))
+>>> Result: PASS (took 0.9s)
+
+======================================================================
+ [2/7] hipcc Compiler (hipcc)
+======================================================================
+$ hipcc -O3 -Wno-unused-value /root/rocm/vector_add.cpp -lamdhip64 -o /tmp/rocm_test_44_gpu0/hip_test
+$ timeout --kill-after=10s 60s /tmp/rocm_test_44_gpu0/hip_test
+[PASS] hipcc compilation and GPU execution succeeded
+>>> Result: PASS (took 4.6s)
+
+======================================================================
+ [3/7] Blender HIP Rendering (blender)
+======================================================================
+Using Blender binary: /usr/bin/blender-5.0
+$ timeout --kill-after=10s 240s /usr/bin/blender-5.0 -b /root/rocm/scene.blend -P /tmp/rocm_test_44_gpu0/enable_hip.py -E CYCLES -o /tmp/rocm_test_44_gpu0/render_# -f 1
+Enabled HIP Device: AMD Radeon Graphics
+01:24.080  render           | Saved: '/tmp/rocm_test_44_gpu0/render_1.png'
+01:24.080  render           | Time: 01:22.20 (Saving: 00:00.19)
+[PASS] Blender rendered frame on GPU in 86.42s
+>>> Result: PASS (took 86.4s)
+
+======================================================================
+ [4/7] LLaMA HIP Benchmark (llama)
+======================================================================
+$ rpm -q llamacpp libggml-hip
+--> Package versions: Unable to query RPM package version
+--> [WARNING] /usr/lib64/ggml/libggml-hip.so not found.
+--> [SKIP] llama-bench is not installed on this OS
+>>> Result: SKIP (took 0.0s)
+
+======================================================================
+ [5/7] PyTorch HIP Execution (pytorch)
+======================================================================
+--> [OFF] PyTorch test is disabled by configuration
+[OFF] PyTorch test is disabled by configuration
+>>> Result: OFF (took 0.0s)
+
+======================================================================
+ [6/7] ROCm Validation Suite (rvs)
+======================================================================
+--> Listing GPUs supported by RVS...
+$ rvs -g
+
+ROCm Validation Suite (version 1.3.0)
+
+Supported GPUs available:
+0000:25:00.0 - GPU[ 1 - 20232] AMD Radeon Graphics (Device 29807)
+$ sed -i s/device:\ all/device:\ 20232/g /tmp/rocm_test_44_gpu0/rvs_short_stress.conf
+--> Configured RVS to target GPU ID: 20232
+--> Running RVS Qualification & Short Stress Suite (~10s)...
+$ timeout --kill-after=10s 60s rvs -c /tmp/rocm_test_44_gpu0/rvs_short_stress.conf -d 3
++=====================================================================+
+|                 ROCm Validation Suite (RVS) Summary                 |
++=====================================================================+
+|                           System Overview                           |
++---------------------------------------------------------------------+
+| Operating System                 | openSUSE Leap 16.1               |
+| RVS version                      | 1.3.0                            |
+| ROCm version                     | N/A                              |
+| amdgpu version                   | N/A                              |
+| GPUs                             | 1                                |
++---------------------------------------------------------------------+
+| GPU Name - GPU ID                | AMD Radeon Graphics - 20232      |
+| ID - Node ID - BDF               | 0 - 1 - 0000:25:00.0             |
++=====================================================================+
+| Action Name                      | Module         | Result          |
++=====================================================================+
+| qual_gpup                        | GPUP           | PASS            |
+| qual_peqt                        | PEQT           | PASS            |
+| stress_gst                       | GST            | PASS            |
+| stress_pebb                      | PEBB           | PASS            |
++---------------------------------------------------------------------+
+[PASS] RVS qualification & short stress tests passed (GPUP, PEQT, GST, PEBB in ~10s)
+>>> Result: PASS (took 9.5s)
+
+======================================================================
+ [7/7] vLLM HIP Inference (vllm)
+======================================================================
+--> [OFF] vLLM test is disabled by configuration
+[OFF] vLLM test is disabled by configuration
+>>> Result: OFF (took 0.0s)
+
+======================================================================
+ Summary: workstation (GPU 0) | leap-16.1-rocm-devel (x86_64) | Run #44
+======================================================================
+ Test                         Result    Time  Details
+ ----                         ------    ----  -------
+ Driver & Hardware Detection  PASS      0.9s  Driver & GPU detection succeeded (Radeon RX 9070 / 9070 XT (Navi 48) (gfx1201))
+ hipcc Compiler               PASS      4.6s  hipcc compilation and GPU execution succeeded
+ Blender HIP Rendering        PASS     86.4s  86.42s render
+ LLaMA HIP Benchmark          SKIP      0.0s  llama-bench is not installed on this OS
+ PyTorch HIP Execution        OFF       0.0s  PyTorch test is disabled by configuration
+ ROCm Validation Suite        PASS      9.5s  RVS qualification & short stress tests passed (GPUP, PEQT, GST, PEBB in ~10s)
+ vLLM HIP Inference           OFF       0.0s  vLLM test is disabled by configuration
+
+ Overall: PASS
+ Results: /mnt/storage/rocm/leap-16.1-rocm-devel/44/workstation-gpu0/result.json
+======================================================================

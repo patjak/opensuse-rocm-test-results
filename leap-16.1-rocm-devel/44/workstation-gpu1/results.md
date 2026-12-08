@@ -1,0 +1,1 @@
+| Run #44 | leap-16.1-rocm-devel (x86_64) | workstation (GPU 1) | AMD Radeon RX 7900 XTX (gfx1100) | 6.12.0-160100.9-default | 7.14.60850-0000000 | PASS | PASS | PASS (81.75s) | SKIP (N/A t/s) | OFF (N/As) | PASS | OFF (N/A t/s) | **PASS** |
