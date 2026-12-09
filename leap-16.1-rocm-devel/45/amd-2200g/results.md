@@ -1,0 +1,1 @@
+| Run #45 | leap-16.1-rocm-devel (x86_64) | amd-2200g | AMD Radeon Pro W5700 (gfx1010) | 6.12.0-160100.9-default | 7.14.60850-0000000 | PASS | PASS | FAIL (N/As) | SKIP (N/A t/s) | OFF (N/As) | PASS | OFF (N/A t/s) | **FAIL** |
