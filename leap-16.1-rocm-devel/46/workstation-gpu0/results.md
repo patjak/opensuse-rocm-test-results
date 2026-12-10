@@ -1,0 +1,1 @@
+| Run #46 | leap-16.1-rocm-devel (x86_64) | workstation (GPU 0) | Radeon RX 9070 / 9070 XT (Navi 48) (gfx1201) | 6.12.0-160100.9-default | 7.14.60850-0000000 | PASS | PASS | PASS (86.14s) | SKIP (N/A t/s) | OFF (N/As) | PASS | OFF (N/A t/s) | **PASS** |
