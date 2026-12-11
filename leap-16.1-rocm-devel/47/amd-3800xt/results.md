@@ -1,0 +1,1 @@
+| Run #47 | leap-16.1-rocm-devel (x86_64) | amd-3800xt | AMD Radeon RX 7800 XT (gfx1101) | 6.12.0-160100.9-default | 7.14.60850-0000000 | PASS | PASS | PASS (118.26s) | SKIP (N/A t/s) | OFF (N/As) | PASS | OFF (N/A t/s) | **PASS** |

@@ -1,0 +1,1 @@
+| Run #47 | tumbleweed (x86_64) | workstation (GPU 0) | Radeon RX 9070 / 9070 XT (Navi 48) (gfx1201) | 7.3.8-1-default | 7.2.53211-9999 | PASS | PASS | PASS (15.79s) | PASS (340.82 t/s) | OFF (N/As) | PASS | OFF (N/A t/s) | **PASS** |
