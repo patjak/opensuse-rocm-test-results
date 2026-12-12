@@ -1,0 +1,1 @@
+| Run #48 | rocm-preview (x86_64) | workstation (GPU 1) | AMD Radeon RX 7900 XTX (gfx1100) | 7.3.8-1-default | 7.14.60850-0000000 | PASS | PASS | PASS (10.66s) | PASS (414.59 t/s) | OFF (N/As) | PASS | OFF (N/A t/s) | **PASS** |
