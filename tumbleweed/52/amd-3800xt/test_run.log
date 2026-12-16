@@ -1,0 +1,243 @@
+======================================================================
+ openSUSE ROCm Test Suite on amd-3800xt
+ OS: tumbleweed (x86_64) | Run: #52 | Disabled tests: pytorch vllm
+ Target GPU: [0] AMD Radeon RX 7800 XT (gfx1101) PCI: 0000:0a:00.0
+======================================================================
+
+Machine:
+  Hostname:          amd-3800xt
+  Date:              2026-12-16 00:15:22 UTC
+  OS:                openSUSE Tumbleweed (20261214)
+  Kernel:            7.3.8-1-default
+  Kernel cmdline:    vmlinuz-7.3.8-1-default root=nfs:192.168.5.1:/machines/amd-3800xt/x86_64/rocm-tumbleweed,rw,vers=4,nconnect=16 rd.neednet=1 systemd.hostname=amd-3800xt ip=dhcp ifname=lan0:0c:9d:92:11:a4:0f initrd=initrd-7.3.8-1-default
+  CPU:               AMD Ryzen 7 3800XT 8-Core Processor (16 threads)
+  Memory:            15.5 GiB
+  System:            System manufacturer System Product Name
+  Board:             ASUSTeK COMPUTER INC. ROG STRIX X470-F GAMING
+  BIOS:              5809 12/03/2020
+
+GPUs:
+  => [0] AMD Radeon RX 7800 XT (gfx1101) 0000:0a:00.0
+
+Tested GPU (0000:0a:00.0):
+  PCI ID:            1002:747e rev c8
+  Driver:            amdgpu
+  VBIOS:             113-D7120200-100
+  VRAM:              16368 MiB
+  PCIe link:         16.0 GT/s PCIe x16 (max 16.0 GT/s PCIe x16)
+$ python3 /root/bin/dump_rocm_packages.py --txt /mnt/storage/rocm/tumbleweed/52/amd-3800xt/packages.txt --json /tmp/rocm_test_52_gpu0/packages.json
+
+======================================================================
+ Installed ROCm & Graphics Packages
+======================================================================
+Package                                  Version
+---------------------------------------- -----------------------------------
+blender                                  5.3.0-1.1
+blender-5.3                              5.3.0-2.1
+blender-lts                              5.3.0-1.1
+hipcc                                    23-1.1
+kernel-firmware-amdgpu                   20261119-1.1
+libamd_comgr3                            23-1.1
+libamd_comgr3-devel                      23-1.1
+libamd_smi26                             7.14.1-1.1
+libamdsminic26                           7.14.1-1.1
+libdrm_amdgpu1                           2.4.134-2.3
+libggml-base1                            1.0.0-2.2
+libggml-cpu                              1.0.0-2.2
+libggml-hip                              1.0.0-2.2
+libggml1                                 1.0.0-2.2
+libhipblas3                              7.14.1-1.1
+libhipblaslt1                            7.14.1-1.1
+libhiprand1                              7.14.1-1.1
+libhsa-runtime64-1                       7.14.1-1.1
+librocblas5                              7.14.1-1.1
+librocrand1                              7.14.1-1.1
+librocsolver0                            7.14.1-1.1
+llamacpp                                 1.0.0-2.2
+rocm-clang                               23-1.1
+rocm-clang-devel                         23-1.1
+rocm-clang-libs                          23-1.1
+rocm-clang-runtime-devel                 23-1.1
+rocm-device-libs                         23-1.1
+rocm-filesystem                          7.14.0-1.1
+rocm-hip                                 7.14.1-1.1
+rocm-hip-devel                           7.14.1-1.1
+rocm-lld                                 23-1.1
+rocm-llvm                                23-1.1
+rocm-llvm-devel                          23-1.1
+rocm-llvm-filesystem                     23-1.1
+rocm-llvm-libs                           23-1.1
+rocm-llvm-static                         23-1.1
+rocm-runtime-devel                       7.14.1-1.1
+rocm-smi                                 7.2.1-4.2
+rocm-smi-libs                            7.2.1-4.2
+rocm-validation-suite                    7.2.1-4.1
+rocminfo                                 7.14.1-1.1
+
+======================================================================
+ [1/7] Driver & Hardware Detection (driver)
+======================================================================
+Kernel Version: 7.3.8-1-default
+$ hipconfig --version
+$ rocminfo
+[PASS] Driver & GPU detection succeeded (AMD Radeon RX 7800 XT (gfx1101))
+>>> Result: PASS (took 1.0s)
+
+======================================================================
+ [2/7] hipcc Compiler (hipcc)
+======================================================================
+$ hipcc -O3 -Wno-unused-value /root/rocm/vector_add.cpp -lamdhip64 -o /tmp/rocm_test_52_gpu0/hip_test
+$ timeout --kill-after=10s 60s /tmp/rocm_test_52_gpu0/hip_test
+[PASS] hipcc compilation and GPU execution succeeded
+>>> Result: PASS (took 5.2s)
+
+======================================================================
+ [3/7] Blender HIP Rendering (blender)
+======================================================================
+Using Blender binary: /usr/bin/blender-5.3
+$ timeout --kill-after=10s 240s /usr/bin/blender-5.3 -b /root/rocm/scene.blend -P /tmp/rocm_test_52_gpu0/enable_hip.py -E CYCLES -o /tmp/rocm_test_52_gpu0/render_# -f 1
+Enabled HIP Device: AMD Radeon RX 7800 XT
+00:14.770  render           | Saved: '/tmp/rocm_test_52_gpu0/render_1.png'
+00:14.770  render           | Time: 00:12.36 (Saving: 00:00.22)
+[PASS] Blender rendered frame on GPU in 17.58s
+>>> Result: PASS (took 17.6s)
+
+======================================================================
+ [4/7] LLaMA HIP Benchmark (llama)
+======================================================================
+$ rpm -q llamacpp libggml-hip
+--> Package versions: llamacpp-1.0.0-2.2.x86_64, libggml-hip-1.0.0-2.2.x86_64
+$ /usr/lib64/rocm/llvm/bin/clang-offload-bundler --type=o --input=/usr/lib64/ggml/libggml-hip.so --list
+$ python3 /root/bin/list_offload_archs.py /usr/lib64/ggml/libggml-hip.so
+--> Compiled GPU architectures: gfx1010 gfx1012 gfx1030 gfx1031 gfx1035 gfx1036 gfx1100 gfx1101 gfx1102 gfx1103 gfx1150 gfx1151 gfx1152 gfx1153 gfx1200 gfx1201 gfx900 gfx906 gfx908 gfx90a gfx942 gfx950
+$ llama-bench --list-devices
+Using benchmark model: /root/rocm/qwen2.5-0.5b-instruct-q4_k_m.gguf
+$ llama-bench --list-devices
+ggml_cuda_init: found 1 ROCm devices (Total VRAM: 16368 MiB):
+  Device 0: AMD Radeon RX 7800 XT, gfx1101 (0x1101), VMM: no, Wave Size: 32, VRAM: 16368 MiB
+Available devices:
+  ROCm0: AMD Radeon RX 7800 XT (16368 MiB, 16174 MiB free)
+$ timeout --kill-after=10s 120s llama-bench -m /root/rocm/qwen2.5-0.5b-instruct-q4_k_m.gguf -ngl 99 -p 128 -n 32
+ggml_cuda_init: found 1 ROCm devices (Total VRAM: 16368 MiB):
+  Device 0: AMD Radeon RX 7800 XT, gfx1101 (0x1101), VMM: no, Wave Size: 32, VRAM: 16368 MiB
+| model                          |       size |     params | backend    | ngl |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --------------: | -------------------: |
+| qwen2 1B Q4_K - Medium         | 462.96 MiB |   630.17 M | ROCm       |  99 |           pp128 |   10796.03 ± 3438.47 |
+| qwen2 1B Q4_K - Medium         | 462.96 MiB |   630.17 M | ROCm       |  99 |            tg32 |        274.12 ± 2.12 |
+
+build: unknown (12359)
+--> [PASS] llama-bench executed successfully via HIP/ROCm (274.12 t/s)
+>>> Result: PASS (took 12.9s)
+
+======================================================================
+ [5/7] PyTorch HIP Execution (pytorch)
+======================================================================
+--> [OFF] PyTorch test is disabled by configuration
+[OFF] PyTorch test is disabled by configuration
+>>> Result: OFF (took 0.2s)
+
+======================================================================
+ [6/7] ROCm Validation Suite (rvs)
+======================================================================
+--> Listing GPUs supported by RVS...
+$ rvs -g
+Failed to open scsi_host root directory, while DiscoverBRCMswitchDevices and graceful exit./sys/class/scsi_host.: No such file or directory
+
+ROCm Validation Suite (version 1.3.0)
+
+Supported GPUs available:
+0000:0a:00.0 - GPU[ 1 - 13557] AMD Radeon RX 7800 XT (Device 29822)
+$ sed -i s/device:\ all/device:\ 13557/g /tmp/rocm_test_52_gpu0/rvs_short_stress.conf
+--> Configured RVS to target GPU ID: 13557
+--> Running RVS Qualification & Short Stress Suite (~10s)...
+$ timeout --kill-after=10s 60s rvs -c /tmp/rocm_test_52_gpu0/rvs_short_stress.conf -d 3
+Failed to open scsi_host root directory, while DiscoverBRCMswitchDevices and graceful exit./sys/class/scsi_host.: No such file or directory
+[RESULT] [    52.542701] Action name :qual_gpup
+[RESULT] [    52.583821] Module name :gpup
+[INFO  ] [    52.583835] Missing 'device_index' key.
+[RESULT] [    52.583983] [qual_gpup] gpup 13557 cpu_cores_count 0
+[RESULT] [    52.583984] [qual_gpup] gpup 13557 simd_count 120
+[RESULT] [    52.583985] [qual_gpup] gpup 13557 mem_banks_count 1
+[RESULT] [    52.583986] [qual_gpup] gpup 13557 caches_count 128
+[RESULT] [    52.583987] [qual_gpup] gpup 13557 io_links_count 1
+[RESULT] [    52.583987] [qual_gpup] gpup 13557 p2p_links_count 0
+[RESULT] [    52.583988] [qual_gpup] gpup 13557 cpu_core_id_base 0
+[RESULT] [    52.583989] [qual_gpup] gpup 13557 simd_id_base 2147487744
+[RESULT] [    52.583990] [qual_gpup] gpup 13557 max_waves_per_simd 16
+[RESULT] [    52.583991] [qual_gpup] gpup 13557 lds_size_in_kb 64
+[RESULT] [    52.583991] [qual_gpup] gpup 13557 gds_size_in_kb 0
+[RESULT] [    52.583992] [qual_gpup] gpup 13557 num_gws 64
+[RESULT] [    52.583993] [qual_gpup] gpup 13557 wave_front_size 32
+[RESULT] [    52.583994] [qual_gpup] gpup 13557 array_count 6
+[RESULT] [    52.583995] [qual_gpup] gpup 13557 simd_arrays_per_engine 2
+[RESULT] [    52.583995] [qual_gpup] gpup 13557 cu_per_simd_array 10
+[RESULT] [    52.583996] [qual_gpup] gpup 13557 simd_per_cu 2
+[RESULT] [    52.583997] [qual_gpup] gpup 13557 max_slots_scratch_cu 32
+[RESULT] [    52.583998] [qual_gpup] gpup 13557 gfx_target_version 110001
+[RESULT] [    52.583999] [qual_gpup] gpup 13557 vendor_id 4098
+[RESULT] [    52.583999] [qual_gpup] gpup 13557 device_id 29822
+[RESULT] [    52.584009] [qual_gpup] gpup 13557 location_id 2560
+[RESULT] [    52.584010] [qual_gpup] gpup 13557 domain 0
+[RESULT] [    52.584011] [qual_gpup] gpup 13557 drm_render_minor 128
+[RESULT] [    52.584011] [qual_gpup] gpup 13557 hive_id 0
+[RESULT] [    52.584012] [qual_gpup] gpup 13557 num_sdma_engines 2
+[RESULT] [    52.584013] [qual_gpup] gpup 13557 num_sdma_xgmi_engines 0
+[RESULT] [    52.584014] [qual_gpup] gpup 13557 num_sdma_queues_per_engine 6
+[RESULT] [    52.584015] [qual_gpup] gpup 13557 num_cp_queues 8
+[RESULT] [    52.584016] [qual_gpup] gpup 13557 cwsr_size 28778496
+[RESULT] [    52.584018] [qual_gpup] gpup 13557 ctl_stack_size 24576
+[RESULT] [    52.584019] [qual_gpup] gpup 13557 max_engine_clk_fcompute 2124
+[RESULT] [    52.584020] [qual_gpup] gpup 13557 local_mem_size 0
+[RESULT] [    52.584021] [qual_gpup] gpup 13557 fw_version 2790
+[RESULT] [    52.584022] [qual_gpup] gpup 13557 capability 2818810496
+[RESULT] [    52.584022] [qual_gpup] gpup 13557 capability2 0
+[RESULT] [    52.584023] [qual_gpup] gpup 13557 debug_prop 1495
+[RESULT] [    52.584024] [qual_gpup] gpup 13557 sdma_fw_version 29
+[RESULT] [    52.584025] [qual_gpup] gpup 13557 unique_id 6738177912148316560
+[RESULT] [    52.584025] [qual_gpup] gpup 13557 num_xcc 1
+[RESULT] [    52.584026] [qual_gpup] gpup 13557 max_engine_clk_ccompute 4725
+[RESULT] [    52.584056] [qual_gpup] gpup 13557 0 type 2
+[RESULT] [    52.584058] [qual_gpup] gpup 13557 0 version_major 0
+[RESULT] [    52.584058] [qual_gpup] gpup 13557 0 version_minor 0
+[RESULT] [    52.584059] [qual_gpup] gpup 13557 0 node_from 1
+[RESULT] [    52.584060] [qual_gpup] gpup 13557 0 node_to 0
+[RESULT] [    52.584061] [qual_gpup] gpup 13557 0 weight 20
+[RESULT] [    52.584062] [qual_gpup] gpup 13557 0 min_latency 0
+[RESULT] [    52.584062] [qual_gpup] gpup 13557 0 max_latency 0
+[RESULT] [    52.584064] [qual_gpup] gpup 13557 0 min_bandwidth 0
+[RESULT] [    52.584065] [qual_gpup] gpup 13557 0 max_bandwidth 16000
+[RESULT] [    52.584066] [qual_gpup] gpup 13557 0 recommended_transfer_size 0
+[RESULT] [    52.584067] [qual_gpup] gpup 13557 0 recommended_sdma_engine_id_mask 0
+[RESULT] [    52.584068] [qual_gpup] gpup 13557 0 flags 1
+[RESULT] [    52.584073] Action name :qual_peqt
+[RESULT] [    52.651418] Module name :peqt
+[INFO  ] [    52.651440] Missing 'device_index' key.
+[INFO  ] [    52.653230] [qual_peqt] peqt atomic_op_32_completer TRUE
+[INFO  ] [    52.653235] [qual_peqt] peqt atomic_op_64_completer TRUE
+[INFO  ] [    52.653239] [qual_peqt] peqt atomic_op_routing TRUE
+[INFO[FAIL] RVS stress run timed out after 60s (potential GPU hang)
+>>> Result: FAIL (took 69.9s)
+
+======================================================================
+ [7/7] vLLM HIP Inference (vllm)
+======================================================================
+--> [OFF] vLLM test is disabled by configuration
+[OFF] vLLM test is disabled by configuration
+>>> Result: OFF (took 0.1s)
+
+======================================================================
+ Summary: amd-3800xt | tumbleweed (x86_64) | Run #52
+======================================================================
+ Test                         Result    Time  Details
+ ----                         ------    ----  -------
+ Driver & Hardware Detection  PASS      1.0s  Driver & GPU detection succeeded (AMD Radeon RX 7800 XT (gfx1101))
+ hipcc Compiler               PASS      5.2s  hipcc compilation and GPU execution succeeded
+ Blender HIP Rendering        PASS     17.6s  17.58s render
+ LLaMA HIP Benchmark          PASS     12.9s  274.12 t/s
+ PyTorch HIP Execution        OFF       0.2s  PyTorch test is disabled by configuration
+ ROCm Validation Suite        FAIL     69.9s  RVS stress run timed out after 60s (potential GPU hang)
+ vLLM HIP Inference           OFF       0.1s  vLLM test is disabled by configuration
+
+ Overall: FAIL
+ Results: /mnt/storage/rocm/tumbleweed/52/amd-3800xt/result.json
+======================================================================
