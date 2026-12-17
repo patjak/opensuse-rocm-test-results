@@ -1,0 +1,1 @@
+| Run #53 | tumbleweed (x86_64) | thinkpad | AMD Radeon 890M (gfx1150) | 7.3.8-1-default | 7.14.60850-0000000 | PASS | PASS | PASS (30.64s) | PASS (149.85 t/s) | OFF (N/As) | PASS | OFF (N/A t/s) | **PASS** |
