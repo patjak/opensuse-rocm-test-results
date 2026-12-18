@@ -329,7 +329,7 @@
     <div class="container">
         <header>
             <a href="history/index.html" class="log-link" style="float: right;">📜 View Test History</a>
-            <h1>openSUSE ROCm Test Dashboard <span class="seq-badge">Batch 54</span></h1>
+            <h1>openSUSE ROCm Test Dashboard <span class="seq-badge">Batch 58</span></h1>
             <p>Automated status across hardware and distribution releases.</p>
             <div class="legend">
                 <span class="legend-item"><span class="status pass">PASS</span> Test passed successfully</span>
@@ -410,6 +410,22 @@
             <td><span class="status pass bold">PASS</span></td>
             <td class="time" title="Run #54, 2026-12-18 00:25 UTC">12-18 00:25</td>
             <td><a href="leap-16.1-rocm-devel/54/amd-3800xt/test_run.log" target="_blank" class="log-link" title="View the test log">Log</a> · <a href="leap-16.1-rocm-devel/54/amd-3800xt/packages.txt" target="_blank" class="log-link" title="Installed packages">Pkgs</a></td>
+        </tr>
+        
+        <tr>
+            <td><span class="badge os">leap-16.1-rocm-devel</span></td>
+            <td><code title="PCI: 0000:c4:00.0">gfx1150</code></td>
+            <td><code>7.14.60850</code></td>
+            <td><span class="status pass clickable" title="Driver &amp; GPU detection succeeded (AMD Radeon 890M (gfx1150))" data-test="driver" data-test-name="Driver & Hardware Detection" data-gpu="gfx1150" data-os="leap-16.1-rocm-devel" data-reason="Driver &amp; GPU detection succeeded (AMD Radeon 890M (gfx1150))" data-log="leap-16.1-rocm-devel/58/thinkpad/test_run.log" onclick="openLogModal(this)">PASS</span></td>
+            <td><span class="status pass clickable" title="hipcc compilation and GPU execution succeeded" data-test="hipcc" data-test-name="hipcc Compiler" data-gpu="gfx1150" data-os="leap-16.1-rocm-devel" data-reason="hipcc compilation and GPU execution succeeded" data-log="leap-16.1-rocm-devel/58/thinkpad/test_run.log" onclick="openLogModal(this)">PASS</span></td>
+            <td><span class="status pass clickable" title="Blender rendered frame on GPU in 75.25s" data-test="blender" data-test-name="Blender HIP Rendering" data-gpu="gfx1150" data-os="leap-16.1-rocm-devel" data-reason="Blender rendered frame on GPU in 75.25s" data-log="leap-16.1-rocm-devel/58/thinkpad/test_run.log" onclick="openLogModal(this)">PASS</span><span class="metric">75.25s</span></td>
+            <td><span class="status skip clickable" title="llama-bench is not installed on this OS" data-test="llama" data-test-name="LLaMA HIP Benchmark" data-gpu="gfx1150" data-os="leap-16.1-rocm-devel" data-reason="llama-bench is not installed on this OS" data-log="leap-16.1-rocm-devel/58/thinkpad/test_run.log" onclick="openLogModal(this)">SKIP</span></td>
+            <td><span class="status off clickable" title="PyTorch test is disabled by configuration" data-test="pytorch" data-test-name="PyTorch HIP Execution" data-gpu="gfx1150" data-os="leap-16.1-rocm-devel" data-reason="PyTorch test is disabled by configuration" data-log="leap-16.1-rocm-devel/58/thinkpad/test_run.log" onclick="openLogModal(this)">OFF</span></td>
+            <td><span class="status pass clickable" title="RVS qualification &amp; short stress tests passed (GPUP, PEQT, GST, PEBB in ~10s)" data-test="rvs" data-test-name="ROCm Validation Suite (rvs)" data-gpu="gfx1150" data-os="leap-16.1-rocm-devel" data-reason="RVS qualification &amp; short stress tests passed (GPUP, PEQT, GST, PEBB in ~10s)" data-log="leap-16.1-rocm-devel/58/thinkpad/test_run.log" onclick="openLogModal(this)">PASS</span></td>
+            <td><span class="status off clickable" title="vLLM test is disabled by configuration" data-test="vllm" data-test-name="vLLM HIP Inference" data-gpu="gfx1150" data-os="leap-16.1-rocm-devel" data-reason="vLLM test is disabled by configuration" data-log="leap-16.1-rocm-devel/58/thinkpad/test_run.log" onclick="openLogModal(this)">OFF</span></td>
+            <td><span class="status pass bold">PASS</span></td>
+            <td class="time" title="Run #58, 2026-12-18 11:04 UTC">12-18 11:04</td>
+            <td><a href="leap-16.1-rocm-devel/58/thinkpad/test_run.log" target="_blank" class="log-link" title="View the test log">Log</a> · <a href="leap-16.1-rocm-devel/58/thinkpad/packages.txt" target="_blank" class="log-link" title="Installed packages">Pkgs</a></td>
         </tr>
         
         <tr>

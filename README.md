@@ -13,6 +13,7 @@ Automated validation suite for AMD ROCm across openSUSE distributions and GPUs.
 | 54 | AMD Radeon Pro W5700 | `gfx1010` | `7.14.60850` | <span style="cursor: default;" title="FAIL">❌</span> | 2026-12-18 00:27 UTC |
 | 54 | AMD Radeon RX 7900 XTX | `gfx1100` | `7.14.60850` | <span style="cursor: default;" title="PASS">✅</span> | 2026-12-18 00:26 UTC |
 | 54 | AMD Radeon RX 7800 XT | `gfx1101` | `7.14.60850` | <span style="cursor: default;" title="PASS">✅</span> | 2026-12-18 00:25 UTC |
+| 58 | AMD Radeon 890M | `gfx1150` | `7.14.60850` | <span style="cursor: default;" title="PASS">✅</span> | 2026-12-18 11:04 UTC |
 | 54 | Radeon RX 9070 / 9070 XT (Navi 48) | `gfx1201` | `7.14.60850` | <span style="cursor: default;" title="PASS">✅</span> | 2026-12-18 00:24 UTC |
 
 #### OS: `rocm-devel`
